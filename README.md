@@ -3,13 +3,14 @@ Another NixOS Configuration based on the [dendritic pattern](https://github.com/
 
 > NOTE: I am a complete beginner in the nix-language.
 
-# Flake Modules Used
+## Flake Modules Used
 - [flake-parts](https://flake.parts)
 - [import-tree](https://import-tree.denful.dev/)
 - [home-manager](https://nix-community.github.io/home-manager/)
 
+## Project Tree
 ```
-nixconf
+../nixconf
 ├── flake.lock
 ├── flake.nix
 ├── hosts
@@ -24,7 +25,5 @@ nixconf
 │   └── system
 │       └── core
 │           └── networking.nix
-├── README.md
-└── tree.md
-
+└── README.md
 ```
