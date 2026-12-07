@@ -22,6 +22,7 @@
 
       # Hardware
       self.nixosModules.bluetooth
+      self.nixosModules.nvidia
       self.nixosModules.power
     ];
 

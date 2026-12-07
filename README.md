@@ -17,20 +17,32 @@ Another NixOS Configuration based on the [dendritic pattern](https://github.com/
 ## Project Tree
 
 ```
-../nixconf
+nixconf
 ├── flake.lock
 ├── flake.nix
-├── hosts
-│   └── israel
-│       ├── config.nix
-│       ├── disk-config.nix
-│       └── hwd-config.nix
-├── lib
-│   └── parts.nix
 ├── modules
+│   ├── flake-parts
+│   │   ├── systems.nix
+│   │   └── treefmt.nix
 │   ├── home
-│   └── system
-│       └── core
-│           └── networking.nix
+│   ├── hosts
+│   │   └── israel
+│   │       ├── configuration.nix
+│   │       ├── default.nix
+│   │       ├── disko.nix
+│   │       └── hardware.nix
+│   └── nixos
+│       ├── core
+│       │   ├── boot.nix
+│       │   ├── networking.nix
+│       │   ├── nix.nix
+│       │   └── sound.nix
+│       ├── hardware
+│       │   ├── bluetooth.nix
+│       │   ├── nvidia
+│       │   │   └── default.nix
+│       │   └── power.nix
+│       └── users
+│           └── rushabhp.nix
 └── README.md
 ```
