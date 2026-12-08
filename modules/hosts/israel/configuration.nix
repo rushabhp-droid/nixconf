@@ -14,13 +14,19 @@
       # Core
       self.nixosModules.core
 
+      self.nixosModules.zram
+
       # Sound Server
       self.nixosModules.sound
 
       # Users
       self.nixosModules.users-rushabhp
 
+      # Flatpak
+      self.nixosModules.flatpak
+
       # Hardware
+      self.nixosModules.intel
       self.nixosModules.bluetooth
       self.nixosModules.nvidia
       self.nixosModules.power
@@ -28,6 +34,19 @@
 
     networking = {
       hostName = "israel";
+    };
+
+    # BTRFS
+    services = {
+      btrfs.autoScrub = {
+        enable = true;
+        interval = "monthly";
+        fileSystems = ["/"]; # Scrubs the entire underlying Btrfs filesystem, including all subvolumes
+      };
+      fstrim = {
+        enable = true;
+        interval = "weekly";
+      };
     };
 
     # Timezone and Locale
@@ -45,6 +64,11 @@
       LC_TELEPHONE = "en_US.UTF-8";
       LC_TIME = "en_US.UTF-8";
     };
+
+    # Flatpak Packages
+    services.flatpak.packages = [
+      "com.spotify.Client"
+    ];
 
     # TTY Settings
     console = {

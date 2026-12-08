@@ -1,9 +1,5 @@
-{
-  self,
-  inputs,
-  ...
-}: {
-  flake.nixosModules.grub = {...}: {
+_: {
+  flake.nixosModules.grub = _: {
     boot.loader = {
       grub = {
         enable = true;

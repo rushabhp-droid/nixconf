@@ -1,10 +1,5 @@
-{
-  self,
-  inputs,
-  ...
-}:
-{
-  flake.nixosModules.sound = { ... }: {
+_: {
+  flake.nixosModules.sound = _: {
     services.pipewire = {
       enable = true;
       wireplumber.enable = true;

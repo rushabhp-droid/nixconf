@@ -1,8 +1,7 @@
-{...}: {
+_: {
   flake.nixosModules.israelConfig = {
     config,
     lib,
-    pkgs,
     modulesPath,
     ...
   }: {
