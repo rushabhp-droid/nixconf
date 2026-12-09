@@ -13,16 +13,17 @@
 
       # Core
       self.nixosModules.core
+      self.nixosModules.cachyos-kernel
 
       # Sound Server
       self.nixosModules.sound
 
       # Users
+      self.nixosModules.home-manager
       self.nixosModules.users-rushabhp
 
       # Hardware
       self.nixosModules.bluetooth
-      self.nixosModules.nvidia
       self.nixosModules.power
     ];
 

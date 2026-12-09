@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.nixosModules.flatpak = _: {
+  flake.nixosModules.flatpak = {pkgs, ...}: {
     imports = [inputs.nix-flatpak.nixosModules.nix-flatpak];
 
     services.flatpak = {
@@ -11,6 +11,9 @@
       };
     };
 
-    xdg.portal.enable = true;
+    xdg.portal = {
+      enable = true;
+      extraPortals = [pkgs.xdg-desktop-portal-gtk];
+    };
   };
 }

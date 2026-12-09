@@ -1,8 +1,4 @@
-{
-  inputs,
-  ...
-}: {
-  imports = [inputs.disko.flakeModules.default];
+_: {
   flake.diskoConfigurations.israelDisk = {
     disko.devices = {
       disk = {

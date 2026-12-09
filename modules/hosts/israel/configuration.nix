@@ -13,6 +13,7 @@
 
       # Core
       self.nixosModules.core
+      self.nixosModules.cachyos-kernel
 
       self.nixosModules.zram
 
@@ -20,6 +21,7 @@
       self.nixosModules.sound
 
       # Users
+      self.nixosModules.home-manager
       self.nixosModules.users-rushabhp
 
       # Flatpak

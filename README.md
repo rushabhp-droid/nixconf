@@ -9,28 +9,49 @@ Another NixOS Configuration based on the [dendritic pattern](https://github.com/
 - israel: MSI Katana 15 HX B14WEK (main laptop)
 - telaviv: Alternate RIG
 
+## Install
+```sh
+# Clone the config
+nix-shell -p git --run "git clone https://codeberg.org/kryptoaries/nixconf.git /tmp/nixconf"
+cd /tmp/nixconf
+
+# Disk Partitioning
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+  --mode destroy,format,mount \
+  --flake .#israel
+  
+# Install NixOS
+sudo nixos-install --flake .#israel --accept-flake-config
+```
+
 ## Flake Modules Used
 
-- [flake-parts](https://flake.parts)
+- [flake-parts](https://flake.parts) distributed framework for writing Nix Flakes.
 - [import-tree](https://import-tree.denful.dev/) recursively import all the .nix files in a directory
 - [disko](https://github.com/nix-community/disko) declarative disk configuration
 - [treefmt-nix](https://github.com/numtide/treefmt-nix) handles the formatting (run: `nix fmt`)
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
 
 ## Project Tree
-
 ```
 nixconf
 ├── flake.lock
 ├── flake.nix
 ├── modules
 │   ├── flake-parts
+│   │   ├── disko.nix
 │   │   ├── git-hooks.nix
+│   │   ├── home-manager.nix
 │   │   ├── systems.nix
 │   │   └── treefmt.nix
 │   ├── home
 │   │   ├── desktop
+│   │   │   ├── hyprland
+│   │   │   │   └── default.nix
+│   │   │   └── noctalia
 │   │   └── programs
+│   │       ├── git.nix
+│   │       └── helix.nix
 │   ├── hosts
 │   │   ├── israel
 │   │   │   ├── configuration.nix
@@ -39,11 +60,14 @@ nixconf
 │   │   │   └── hardware.nix
 │   │   └── telaviv
 │   │       ├── configuration.nix
-│   │       └── default.nix
+│   │       ├── default.nix
+│   │       ├── disko.nix
+│   │       └── hardware.nix
 │   └── nixos
 │       ├── core
 │       │   ├── boot.nix
 │       │   ├── default.nix
+│       │   ├── kernel.nix
 │       │   ├── networking.nix
 │       │   ├── nix.nix
 │       │   └── sound.nix
