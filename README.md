@@ -34,12 +34,25 @@ sudo nixos-install --flake .#israel --accept-flake-config
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
 
 ## Project Tree
-
 ```
 nixconf
 ├── flake.lock
 ├── flake.nix
 ├── modules
+│   ├── desktop
+│   │   ├── hyprland
+│   │   │   ├── config
+│   │   │   │   ├── _animations.nix
+│   │   │   │   ├── _binds.nix
+│   │   │   │   ├── _general.nix
+│   │   │   │   ├── _input.nix
+│   │   │   │   ├── _misc.nix
+│   │   │   │   ├── _rules.nix
+│   │   │   │   └── default.nix
+│   │   │   └── default.nix
+│   │   └── noctalia
+│   │       ├── default.nix
+│   │       └── greeter.nix
 │   ├── flake-parts
 │   │   ├── disko.nix
 │   │   ├── git-hooks.nix
@@ -47,13 +60,12 @@ nixconf
 │   │   ├── systems.nix
 │   │   └── treefmt.nix
 │   ├── home
-│   │   ├── desktop
-│   │   │   ├── hyprland
-│   │   │   │   └── default.nix
-│   │   │   └── noctalia
 │   │   └── programs
 │   │       ├── git.nix
-│   │       └── helix.nix
+│   │       ├── helix.nix
+│   │       ├── kitty.nix
+│   │       ├── zen.nix
+│   │       └── zsh.nix
 │   ├── hosts
 │   │   ├── israel
 │   │   │   ├── configuration.nix
@@ -83,5 +95,7 @@ nixconf
 │       ├── users
 │       │   └── rushabhp.nix
 │       └── zram.nix
-└── README.md
+├── README.md
+└── wallpapers
+    └── office-computer.png
 ```

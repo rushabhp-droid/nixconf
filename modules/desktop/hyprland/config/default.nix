@@ -1,5 +1,5 @@
 _: {
-  flake.homeModules.hyprland = { ... }: {
+  flake.homeModules.hyprland = {...}: {
     imports = [
       ./_animations.nix
       ./_general.nix

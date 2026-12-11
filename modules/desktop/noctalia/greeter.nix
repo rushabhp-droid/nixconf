@@ -1,10 +1,10 @@
-{ inputs, ... }: {
-  flake.nixosModules.noctaliaGreeter = { pkgs, ... }: {
-    imports = [ inputs.noctalia-greeter.nixosModules.default ];
+{inputs, ...}: {
+  flake.nixosModules.noctaliaGreeter = {pkgs, ...}: {
+    imports = [inputs.noctalia-greeter.nixosModules.default];
 
     services.displayManager.noctalia-greeter = {
       enable = true;
-      passwordless-sync-users = [ "rushabhp" ];
+      passwordless-sync-users = ["rushabhp"];
 
       settings = {
         appearance = {

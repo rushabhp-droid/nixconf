@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.intel = { pkgs, ... }: {
+  flake.nixosModules.intel = {pkgs, ...}: {
     services = {
       thermald.enable = true;
       intel-lpmd.enable = true;
