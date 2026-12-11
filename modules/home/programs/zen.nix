@@ -1,6 +1,6 @@
 {inputs, ...}: {
   flake.homeModules.zen-browser = {pkgs, ...}: let
-    firefox-addons = pkgs.callPackage inputs.firefox-addons {};
+    inherit (inputs.firefox-addons.overlays.default pkgs pkgs) firefox-addons;
   in {
     imports = [
       inputs.zen-browser.homeModules.twilight

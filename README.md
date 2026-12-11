@@ -34,6 +34,7 @@ sudo nixos-install --flake .#israel --accept-flake-config
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
 
 ## Project Tree
+
 ```
 nixconf
 ├── flake.lock
@@ -87,6 +88,7 @@ nixconf
 │       │   └── sound.nix
 │       ├── flatpak.nix
 │       ├── hardware
+│       │   ├── arma.nix
 │       │   ├── bluetooth.nix
 │       │   ├── intel.nix
 │       │   ├── nvidia

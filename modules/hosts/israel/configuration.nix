@@ -36,6 +36,7 @@
       self.nixosModules.bluetooth
       self.nixosModules.nvidia
       self.nixosModules.power
+      self.nixosModules.arma-mouse
     ];
 
     networking = {
