@@ -5,10 +5,11 @@
     services.flatpak = {
       enable = true;
 
-      update.auto = {
-        enable = true;
-        onCalendar = "weekly";
-      };
+      packages = [
+        "com.github.tchx84.Flatseal"
+      ];
+
+      update.auto.enable = true;
     };
 
     xdg.portal = {

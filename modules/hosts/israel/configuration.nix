@@ -27,6 +27,10 @@
       # Flatpak
       self.nixosModules.flatpak
 
+      # Desktop
+      self.nixosModules.hyprland
+      self.nixosModules.noctaliaGreeter
+
       # Hardware
       self.nixosModules.intel
       self.nixosModules.bluetooth
@@ -42,30 +46,13 @@
     services = {
       btrfs.autoScrub = {
         enable = true;
-        interval = "monthly";
         fileSystems = ["/"]; # Scrubs the entire underlying Btrfs filesystem, including all subvolumes
       };
-      fstrim = {
-        enable = true;
-        interval = "weekly";
-      };
+      fstrim.enable = true;
     };
 
-    # Timezone and Locale
+    # Timezone
     time.timeZone = "Asia/Kolkata";
-    i18n.defaultLocale = "en_US.UTF-8";
-
-    i18n.extraLocaleSettings = {
-      LC_ADDRESS = "en_US.UTF-8";
-      LC_IDENTIFICATION = "en_US.UTF-8";
-      LC_MEASUREMENT = "en_US.UTF-8";
-      LC_MONETARY = "en_US.UTF-8";
-      LC_NAME = "en_US.UTF-8";
-      LC_NUMERIC = "en_US.UTF-8";
-      LC_PAPER = "en_US.UTF-8";
-      LC_TELEPHONE = "en_US.UTF-8";
-      LC_TIME = "en_US.UTF-8";
-    };
 
     # Flatpak Packages
     services.flatpak.packages = [
@@ -74,11 +61,23 @@
 
     # TTY Settings
     console = {
-      keyMap = "us";
       font = "ter-128n";
       packages = with pkgs; [terminus_font];
       earlySetup = true;
     };
+
+    home-manager.sharedModules = [
+      {
+        wayland.windowManager.hyprland.settings.monitor = [
+          {
+            output = "eDP-1";
+            mode = "1920x1080@144";
+            position = "0x0";
+            scale = 1;
+          }
+        ];
+      }
+    ];
 
     system.stateVersion = "26.11";
   };

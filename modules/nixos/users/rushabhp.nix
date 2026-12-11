@@ -1,11 +1,15 @@
 {self, ...}: {
-  flake.nixosModules.users-rushabhp = _: {
+  flake.nixosModules.users-rushabhp = {pkgs, ...}: {
+    programs.zsh.enable = true;
+
     users.users.rushabhp = {
       description = "Rushabh Patil";
       isNormalUser = true;
+      shell = pkgs.zsh;
       extraGroups = [
         "networkmanager"
         "wheel"
+        "i2c"
       ];
     };
 
@@ -19,6 +23,11 @@
     imports = [
       self.homeModules.git
       self.homeModules.hx
+      self.homeModules.kitty
+      self.homeModules.zsh
+      self.homeModules.zen-browser
+      self.homeModules.hyprland
+      self.homeModules.noctalia
     ];
 
     home = {

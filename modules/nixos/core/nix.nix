@@ -2,15 +2,13 @@ _: {
   flake.nixosModules.core = _: {
     nixpkgs.config.allowUnfree = true;
     nix = {
-      gc.automatic = false;
       optimise = {
         automatic = true;
-        dates = ["03:45"];
+        dates = [ "03:45" ];
       };
 
       settings = {
         auto-optimise-store = true;
-        max-jobs = "auto";
 
         trusted-users = [
           "root"
@@ -22,8 +20,16 @@ _: {
           "flakes"
         ];
 
-        extra-substituters = ["https://cache.lantian.pub/lantian"];
-        extra-trusted-public-keys = ["lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="];
+        extra-substituters = [
+          "https://cache.lantian.pub/lantian"
+          "https://hyprland.cachix.org"
+          "https://kryptoaries.cachix.org"
+        ];
+        extra-trusted-public-keys = [
+          "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+          "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+          "kryptoaries.cachix.org-1:PwznV/t/x6x6DSrO/AgobYPrCmvCF78uPR3Cg7jZ3j0="
+        ];
       };
     };
 

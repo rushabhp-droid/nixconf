@@ -3,7 +3,7 @@ _: {
     programs.helix = {
       enable = true;
       settings = {
-        theme = "amberwood";
+        theme = "noctalia";
       };
     };
   };

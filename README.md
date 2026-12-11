@@ -10,6 +10,7 @@ Another NixOS Configuration based on the [dendritic pattern](https://github.com/
 - telaviv: Alternate RIG
 
 ## Install
+
 ```sh
 # Clone the config
 nix-shell -p git --run "git clone https://codeberg.org/kryptoaries/nixconf.git /tmp/nixconf"
@@ -19,7 +20,7 @@ cd /tmp/nixconf
 sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
   --mode destroy,format,mount \
   --flake .#israel
-  
+
 # Install NixOS
 sudo nixos-install --flake .#israel --accept-flake-config
 ```
@@ -33,6 +34,7 @@ sudo nixos-install --flake .#israel --accept-flake-config
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
 
 ## Project Tree
+
 ```
 nixconf
 ├── flake.lock
