@@ -28,6 +28,9 @@
       self.homeModules.zen-browser
       self.homeModules.hyprland
       self.homeModules.noctalia
+      self.homeModules.theme
+
+      self.homeModules.llms
     ];
 
     home = {

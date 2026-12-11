@@ -38,6 +38,7 @@
       nwg-look
       qt6Packages.qt6ct
       ddcutil
+      xdg-user-dirs
     ];
 
     qt = {

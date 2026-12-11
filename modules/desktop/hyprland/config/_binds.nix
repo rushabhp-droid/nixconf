@@ -11,7 +11,7 @@ in {
     [
       {
         _args = [
-          "${mainMod} + Q"
+          "${mainMod} + Return"
           (lua ''hl.dsp.exec_cmd("${terminal}")'')
         ];
       }
@@ -23,7 +23,7 @@ in {
       }
       {
         _args = [
-          "${mainMod} + C"
+          "${mainMod} + Q"
           (lua "hl.dsp.window.close()")
         ];
       }
