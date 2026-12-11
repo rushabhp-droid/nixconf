@@ -9,7 +9,7 @@
       self.diskoConfigurations.telavivDisk
 
       # Boot Loader
-      self.nixosModules.grub
+      self.nixosModules.limine
 
       # Core
       self.nixosModules.core

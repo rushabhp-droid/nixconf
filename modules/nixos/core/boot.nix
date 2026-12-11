@@ -1,10 +1,10 @@
 _: {
-  flake.nixosModules.grub = _: {
+  flake.nixosModules.limine = _: {
     boot.loader = {
-      grub = {
+      limine = {
         enable = true;
-        device = "nodev"; # "nodev" is used for UEFI
         efiSupport = true;
+        maxGenerations = 10;
       };
       efi.canTouchEfiVariables = true;
     };
