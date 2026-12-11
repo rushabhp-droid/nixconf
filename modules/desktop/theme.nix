@@ -4,7 +4,6 @@ _: let
   iconTheme = "Papirus-Dark";
 in {
   flake.homeModules.theme = {pkgs, ...}: {
-
     home.pointerCursor = {
       enable = true;
       package = pkgs.bibata-cursors;

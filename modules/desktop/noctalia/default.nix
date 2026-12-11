@@ -18,8 +18,21 @@
       systemd.enable = true;
 
       settings = {
+        bar = {
+          default = {
+            background_opacity = 0.65;
+          };
+        };
         shell = {
           polkit_agent = true;
+          greeter_sync = {
+            auto_sync = true;
+          };
+        };
+        widget = {
+          network = {
+            show_label = false;
+          };
         };
         theme = {
           mode = "dark";

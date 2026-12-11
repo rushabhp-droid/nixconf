@@ -13,6 +13,7 @@
 
       # Core
       self.nixosModules.core
+      self.nixosModules.secrets
       self.nixosModules.cachyos-kernel
 
       self.nixosModules.zram
@@ -71,10 +72,10 @@
       {
         wayland.windowManager.hyprland.settings.monitor = [
           {
-            output = "eDP-1";
+            output = "eDP-2";
             mode = "1920x1080@144";
             position = "0x0";
-            scale = 1;
+            scale = 1.0;
           }
         ];
       }

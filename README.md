@@ -32,11 +32,13 @@ sudo nixos-install --flake .#israel --accept-flake-config
 - [disko](https://github.com/nix-community/disko) declarative disk configuration
 - [treefmt-nix](https://github.com/numtide/treefmt-nix) handles the formatting (run: `nix fmt`)
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
+- [sops-nix](https://github.com/Mic92/sops-nix) atomic secret provisioning
 
 ## Project Tree
 
 ```
 nixconf
+├── .sops.yaml
 ├── flake.lock
 ├── flake.nix
 ├── modules
@@ -51,9 +53,10 @@ nixconf
 │   │   │   │   ├── _rules.nix
 │   │   │   │   └── default.nix
 │   │   │   └── default.nix
-│   │   └── noctalia
-│   │       ├── default.nix
-│   │       └── greeter.nix
+│   │   ├── noctalia
+│   │   │   ├── default.nix
+│   │   │   └── greeter.nix
+│   │   └── theme.nix
 │   ├── flake-parts
 │   │   ├── disko.nix
 │   │   ├── git-hooks.nix
@@ -65,6 +68,7 @@ nixconf
 │   │       ├── git.nix
 │   │       ├── helix.nix
 │   │       ├── kitty.nix
+│   │       ├── llms.nix
 │   │       ├── zen.nix
 │   │       └── zsh.nix
 │   ├── hosts
@@ -85,6 +89,7 @@ nixconf
 │       │   ├── kernel.nix
 │       │   ├── networking.nix
 │       │   ├── nix.nix
+│       │   ├── secrets.nix
 │       │   └── sound.nix
 │       ├── flatpak.nix
 │       ├── hardware
@@ -98,6 +103,8 @@ nixconf
 │       │   └── rushabhp.nix
 │       └── zram.nix
 ├── README.md
+├── secrets
+│   └── secrets.yaml
 └── wallpapers
     └── office-computer.png
 ```
