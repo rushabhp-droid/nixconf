@@ -3,6 +3,7 @@
     imports = [inputs.armamouse.nixosModules.default];
     programs.armamouse = {
       enable = true;
+      service.enable = true;
       settings = {
         app = {
           start_page = "sensor";
@@ -26,6 +27,12 @@
           motion_sync = false;
           angle_snapping = false;
           ripple_control = false;
+        };
+
+        service = {
+          poll_interval_secs = 5;
+          sync_mode = "apply";
+          sync_on_config_change = true;
         };
       };
     };
