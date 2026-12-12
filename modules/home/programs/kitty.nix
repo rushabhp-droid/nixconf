@@ -6,6 +6,9 @@ _: {
         name = "JetBrainsMono Nerd Font";
         size = 14;
       };
+      settings = {
+        background_opacity = 0.85;
+      };
       extraConfig = ''
         globinclude themes/noctalia.conf
       '';
