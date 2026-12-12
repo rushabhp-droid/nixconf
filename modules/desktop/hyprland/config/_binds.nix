@@ -23,6 +23,12 @@ in {
       }
       {
         _args = [
+          "${mainMod} + X"
+          (lua ''hl.dsp.exec_cmd("${noctCall} panel-toggle session")'')
+        ];
+      }
+      {
+        _args = [
           "${mainMod} + Q"
           (lua "hl.dsp.window.close()")
         ];

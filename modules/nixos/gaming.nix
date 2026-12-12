@@ -1,7 +1,26 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake.nixosModules.gaming = {pkgs, ...}: {
     nixpkgs.overlays = [
       inputs.horizon.overlays.default
+      (_final: prev: {
+        horizon-client = prev.horizon-client.overrideAttrs {
+          HORIZON_GAME_BUILD_ID = inputs.horizon.rev;
+          cargoBuildFlags = [
+            "--package=horizon-game"
+            "--bin=horizon-client"
+            "--package=horizon-client-lib"
+            "--bin=horizon-ctl"
+          ];
+        };
+
+        horizon-prepare = prev.horizon-prepare.overrideAttrs {
+          HORIZON_GAME_BUILD_ID = inputs.horizon.rev;
+        };
+      })
     ];
 
     # Raise vm.max_map_count for memory-heavy Proton/Wine games (SteamOS/CachyOS value)
@@ -36,8 +55,9 @@
       pkgs.umu-launcher
 
       ## Minecraft Launchers
-      pkgs.horizon-launcher
+      self.packages.${pkgs.stdenv.hostPlatform.system}.horizon-launcher
       pkgs.horizon-client
+      pkgs.horizon-prepare
 
       pkgs.prismlauncher
 
