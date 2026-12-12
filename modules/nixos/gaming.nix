@@ -1,5 +1,9 @@
-_: {
+{inputs, ...}: {
   flake.nixosModules.gaming = {pkgs, ...}: {
+    nixpkgs.overlays = [
+      inputs.horizon.overlays.default
+    ];
+
     # Raise vm.max_map_count for memory-heavy Proton/Wine games (SteamOS/CachyOS value)
     boot.kernel.sysctl."vm.max_map_count" = 2147483642;
 
@@ -25,17 +29,23 @@ _: {
     };
 
     environment.systemPackages = [
-      # Launchers (cachyos-gaming-applications)
+      # Launchers
       pkgs.heroic
       pkgs.lutris
       pkgs.faugus-launcher
       pkgs.umu-launcher
 
+      ## Minecraft Launchers
+      pkgs.horizon-launcher
+      pkgs.horizon-client
+
+      pkgs.prismlauncher
+
       # Monitoring & overlay
       pkgs.mangohud
       pkgs.goverlay
 
-      # Wine & compatibility tools (cachyos-gaming-meta)
+      # Wine & compatibility tools
       pkgs.wineWow64Packages.stagingFull
       pkgs.winetricks
       pkgs.vulkan-tools
