@@ -8,7 +8,6 @@
         inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
     };
 
-    security.polkit.enable = true;
     services.gnome.gnome-keyring.enable = true;
     services.gvfs.enable = true;
     hardware.i2c.enable = true;

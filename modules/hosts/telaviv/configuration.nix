@@ -3,7 +3,7 @@
   self,
   ...
 }: {
-  flake.nixosModules.telavivConfig = {pkgs, ...}: {
+  flake.nixosModules.telavivConfig = _: {
     imports = [
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.telavivDisk
@@ -32,16 +32,6 @@
 
     networking = {
       hostName = "telaviv";
-    };
-
-    # Timezone
-    time.timeZone = "Asia/Kolkata";
-
-    # TTY Settings
-    console = {
-      font = "ter-128n";
-      packages = with pkgs; [terminus_font];
-      earlySetup = true;
     };
 
     system.stateVersion = "26.11";

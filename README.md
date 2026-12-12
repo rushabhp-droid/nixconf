@@ -92,6 +92,7 @@ nixconf
 │       │   ├── secrets.nix
 │       │   └── sound.nix
 │       ├── flatpak.nix
+│       ├── gaming.nix
 │       ├── hardware
 │       │   ├── arma.nix
 │       │   ├── bluetooth.nix

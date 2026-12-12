@@ -16,5 +16,15 @@ _: {
         openFirewall = true;
       };
     };
+
+    # Timezone
+    time.timeZone = "Asia/Kolkata";
+
+    # TTY Settings
+    console = {
+      font = "ter-128n";
+      packages = [pkgs.terminus_font];
+      earlySetup = true;
+    };
   };
 }

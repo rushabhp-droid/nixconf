@@ -1,4 +1,11 @@
-_: {
+_: let
+  mountOptions = [
+    "compress=zstd:1"
+    "noatime"
+    "ssd"
+    "discard=async"
+  ];
+in {
   flake.diskoConfigurations.israelDisk = {
     disko.devices = {
       disk = {
@@ -33,39 +40,19 @@ _: {
                   subvolumes = {
                     "@" = {
                       mountpoint = "/";
-                      mountOptions = [
-                        "compress=zstd:1"
-                        "noatime"
-                        "ssd"
-                        "discard=async"
-                      ];
+                      inherit mountOptions;
                     };
                     "@home" = {
                       mountpoint = "/home";
-                      mountOptions = [
-                        "compress=zstd:1"
-                        "noatime"
-                        "ssd"
-                        "discard=async"
-                      ];
+                      inherit mountOptions;
                     };
                     "@nix" = {
                       mountpoint = "/nix";
-                      mountOptions = [
-                        "compress=zstd:1"
-                        "noatime"
-                        "ssd"
-                        "discard=async"
-                      ];
+                      inherit mountOptions;
                     };
                     "@log" = {
                       mountpoint = "/var/log";
-                      mountOptions = [
-                        "compress=zstd:1"
-                        "noatime"
-                        "ssd"
-                        "discard=async"
-                      ];
+                      inherit mountOptions;
                     };
                   };
                 };

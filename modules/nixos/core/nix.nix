@@ -2,10 +2,7 @@ _: {
   flake.nixosModules.core = _: {
     nixpkgs.config.allowUnfree = true;
     nix = {
-      optimise = {
-        automatic = true;
-        dates = ["03:45"];
-      };
+      optimise.automatic = true;
 
       settings = {
         auto-optimise-store = true;

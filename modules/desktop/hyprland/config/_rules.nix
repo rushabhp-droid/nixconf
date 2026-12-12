@@ -1,4 +1,6 @@
-_: {
+_: let
+  noctaliaNamespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+in {
   wayland.windowManager.hyprland.settings = {
     window_rule = [
       {
@@ -68,14 +70,14 @@ _: {
       {
         name = "noctalia-no-anim";
         match = {
-          namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+          namespace = noctaliaNamespace;
         };
         no_anim = true;
       }
       {
         name = "noctalia-blur";
         match = {
-          namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+          namespace = noctaliaNamespace;
         };
         ignore_alpha = 0.5;
         blur = true;

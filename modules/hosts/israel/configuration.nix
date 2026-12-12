@@ -3,7 +3,7 @@
   self,
   ...
 }: {
-  flake.nixosModules.israelConfig = {pkgs, ...}: {
+  flake.nixosModules.israelConfig = _: {
     imports = [
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.israelDisk
@@ -27,6 +27,9 @@
 
       # Flatpak
       self.nixosModules.flatpak
+
+      # Gaming
+      self.nixosModules.gaming
 
       # Desktop
       self.nixosModules.hyprland
@@ -53,20 +56,10 @@
       fstrim.enable = true;
     };
 
-    # Timezone
-    time.timeZone = "Asia/Kolkata";
-
     # Flatpak Packages
     services.flatpak.packages = [
       "com.spotify.Client"
     ];
-
-    # TTY Settings
-    console = {
-      font = "ter-128n";
-      packages = with pkgs; [terminus_font];
-      earlySetup = true;
-    };
 
     home-manager.sharedModules = [
       {
