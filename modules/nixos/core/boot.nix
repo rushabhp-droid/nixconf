@@ -4,7 +4,6 @@ _: {
       limine = {
         enable = true;
         efiSupport = true;
-        secureBoot.enable = true;
         maxGenerations = 10;
       };
       efi.canTouchEfiVariables = true;

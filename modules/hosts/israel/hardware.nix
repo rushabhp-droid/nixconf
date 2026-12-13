@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.israelCommon = {
+  flake.nixosModules.israelConfig = {
     config,
     lib,
     modulesPath,
