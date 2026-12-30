@@ -69,7 +69,6 @@ nixconf
 │   │       ├── git.nix
 │   │       ├── helix.nix
 │   │       ├── kitty.nix
-│   │       ├── librepods.nix
 │   │       ├── llms.nix
 │   │       ├── obsidian.nix
 │   │       ├── zen.nix
@@ -95,6 +94,7 @@ nixconf
 │       │   ├── arma.nix
 │       │   ├── bluetooth.nix
 │       │   ├── intel.nix
+│       │   ├── librepods.nix
 │       │   ├── nvidia
 │       │   │   └── default.nix
 │       │   └── power.nix

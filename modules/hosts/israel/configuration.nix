@@ -38,6 +38,7 @@
       # Hardware
       self.nixosModules.intel
       self.nixosModules.bluetooth
+      self.nixosModules.librepods
       self.nixosModules.nvidia
       # self.nixosModules.power
       self.nixosModules.tlp
