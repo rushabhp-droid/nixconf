@@ -688,11 +688,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798612008,
-        "narHash": "sha256-aFHlF57N1EaqjxTKTNYiec8wp3C/6ehIeUNHxl7iG3A=",
+        "lastModified": 1798629755,
+        "narHash": "sha256-uhm9ZTV8s7L2OB/jeMCgZ66G3sJI98idW+Ixahiw8xo=",
         "owner": "rushabhp-droid",
         "repo": "librepods-next",
-        "rev": "d96b2eddbd5b073116030109979562703a3252de",
+        "rev": "c1af49f38497f12621c44e72ad702d82e1306a56",
         "type": "github"
       },
       "original": {

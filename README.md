@@ -32,6 +32,7 @@ sudo nixos-install --flake .#israel --accept-flake-config
 - [treefmt-nix](https://github.com/numtide/treefmt-nix) handles the formatting (run: `nix fmt`)
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
 - [sops-nix](https://github.com/Mic92/sops-nix) atomic secret provisioning
+- [librepods-next](https://github.com/rushabhp-droid/librepods-next) AirPods manager for Linux (native PipeWire, TOML config)
 
 ## Project Tree
 
@@ -68,7 +69,9 @@ nixconf
 │   │       ├── git.nix
 │   │       ├── helix.nix
 │   │       ├── kitty.nix
+│   │       ├── librepods.nix
 │   │       ├── llms.nix
+│   │       ├── obsidian.nix
 │   │       ├── zen.nix
 │   │       └── zsh.nix
 │   ├── hosts
@@ -98,6 +101,11 @@ nixconf
 │       ├── users
 │       │   └── rushabhp.nix
 │       └── zram.nix
+├── packages
+│   ├── obsidian-git
+│   │   └── default.nix
+│   └── templater-obsidian
+│       └── default.nix
 ├── README.md
 ├── secrets
 │   └── secrets.yaml
