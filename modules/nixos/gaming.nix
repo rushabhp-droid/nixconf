@@ -2,25 +2,6 @@
   horizonBuildId = inputs.horizon.rev or "dirty";
 in {
   flake.nixosModules.gaming = {pkgs, ...}: {
-    nixpkgs.overlays = [
-      inputs.horizon.overlays.default
-      (_final: prev: {
-        horizon-client = prev.horizon-client.overrideAttrs {
-          HORIZON_GAME_BUILD_ID = horizonBuildId;
-          # Overrides upstream cargoBuildFlags to select client binaries only; re-check on Horizon updates
-          cargoBuildFlags = [
-            "--package=horizon-game"
-            "--bin=horizon-client"
-            "--package=horizon-client-lib"
-            "--bin=horizon-ctl"
-          ];
-        };
-
-        horizon-prepare = prev.horizon-prepare.overrideAttrs {
-          HORIZON_GAME_BUILD_ID = horizonBuildId;
-        };
-      })
-    ];
 
     # Raise vm.max_map_count for memory-heavy Proton/Wine games (SteamOS/CachyOS value)
     boot.kernel.sysctl."vm.max_map_count" = 2147483642;
@@ -52,9 +33,6 @@ in {
       pkgs.umu-launcher
 
       ## Minecraft
-      pkgs.horizon-client
-      pkgs.horizon-prepare
-
       pkgs.prismlauncher
 
       # Monitoring & overlay
