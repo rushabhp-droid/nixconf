@@ -32,6 +32,8 @@
       self.homeModules.secrets
 
       self.homeModules.llms
+      self.homeModules.librepods
+      self.homeModules.obsidian
     ];
 
     home = {

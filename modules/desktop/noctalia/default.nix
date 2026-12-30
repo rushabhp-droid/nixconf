@@ -48,6 +48,10 @@
               "hyprland"
               "btop"
             ];
+            enable_community_templates = true;
+            community_ids = [
+              "obsidian"
+            ];
           };
         };
         wallpaper = {
