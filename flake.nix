@@ -74,11 +74,6 @@
       };
     };
 
-    firefox-addons = {
-      url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     armamouse = {
       url = "github:rushabhp-droid/ArmaMouse";
       inputs.nixpkgs.follows = "nixpkgs";

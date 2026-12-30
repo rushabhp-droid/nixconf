@@ -34,7 +34,6 @@
       # Desktop
       self.nixosModules.hyprland
       self.nixosModules.noctaliaGreeter
-      self.nixosModules.zen-browser
 
       # Hardware
       self.nixosModules.intel

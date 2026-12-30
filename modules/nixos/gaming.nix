@@ -1,8 +1,5 @@
-{inputs, ...}: let
-  horizonBuildId = inputs.horizon.rev or "dirty";
-in {
+{inputs, ...}: {
   flake.nixosModules.gaming = {pkgs, ...}: {
-
     # Raise vm.max_map_count for memory-heavy Proton/Wine games (SteamOS/CachyOS value)
     boot.kernel.sysctl."vm.max_map_count" = 2147483642;
 
