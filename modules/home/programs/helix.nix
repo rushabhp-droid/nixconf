@@ -1,15 +1,11 @@
 _: {
-  flake.homeModules.hx = {pkgs, ...}: let
-    nixTools = [
-      pkgs.nil
-      pkgs.alejandra
-    ];
-  in {
-    home.packages = nixTools;
-
+  flake.homeModules.hx = {pkgs, ...}: {
     programs.helix = {
       enable = true;
-      extraPackages = nixTools;
+      extraPackages = [
+        pkgs.nil
+        pkgs.alejandra
+      ];
       settings = {
         theme = "noctalia";
       };

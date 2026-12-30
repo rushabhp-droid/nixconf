@@ -7,7 +7,6 @@ Another NixOS Configuration based on the [dendritic pattern](https://github.com/
 ## Devices
 
 - israel: MSI Katana 15 HX B14WEK (main laptop)
-- telaviv: Alternate RIG
 
 ## Install
 
@@ -38,6 +37,7 @@ sudo nixos-install --flake .#israel --accept-flake-config
 
 ```
 nixconf
+├── .gitignore
 ├── .sops.yaml
 ├── flake.lock
 ├── flake.nix
@@ -72,12 +72,7 @@ nixconf
 │   │       ├── zen.nix
 │   │       └── zsh.nix
 │   ├── hosts
-│   │   ├── israel
-│   │   │   ├── configuration.nix
-│   │   │   ├── default.nix
-│   │   │   ├── disko.nix
-│   │   │   └── hardware.nix
-│   │   └── telaviv
+│   │   └── israel
 │   │       ├── configuration.nix
 │   │       ├── default.nix
 │   │       ├── disko.nix

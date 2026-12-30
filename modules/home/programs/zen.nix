@@ -1,7 +1,11 @@
 {inputs, ...}: {
-  flake.homeModules.zen-browser = {pkgs, ...}: let
-    inherit (inputs.firefox-addons.overlays.default pkgs pkgs) firefox-addons;
-  in {
+  flake.nixosModules.zen-browser = _: {
+    nixpkgs.overlays = [
+      inputs.firefox-addons.overlays.default
+    ];
+  };
+
+  flake.homeModules.zen-browser = {pkgs, ...}: {
     imports = [
       inputs.zen-browser.homeModules.twilight
     ];
@@ -11,7 +15,7 @@
       setAsDefaultBrowser = true;
       profiles.default = {
         isDefault = true;
-        extensions.packages = with firefox-addons; [
+        extensions.packages = with pkgs.firefox-addons; [
           ublock-origin
           clearurls
           privacy-badger

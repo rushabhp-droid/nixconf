@@ -6,7 +6,6 @@ _: {
       repeat_delay = 250;
       repeat_rate = 35;
 
-      follow_mouse = 1;
       off_window_axis_events = 2;
 
       touchpad = {
@@ -23,10 +22,7 @@ _: {
     };
 
     cursor = {
-      zoom_factor = 1;
-      zoom_rigid = false;
       zoom_disable_aa = true;
-      hotspot_padding = 1;
     };
   };
 }

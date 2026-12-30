@@ -1,11 +1,12 @@
 {inputs, ...}: {
-  flake.nixosModules.hyprland = {pkgs, ...}: {
+  flake.nixosModules.hyprland = {pkgs, ...}: let
+    hyprPkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
+  in {
     programs.hyprland = {
       enable = true;
       withUWSM = true;
-      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-      portalPackage =
-        inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+      package = hyprPkgs.hyprland;
+      portalPackage = hyprPkgs.xdg-desktop-portal-hyprland;
     };
 
     services.gnome.gnome-keyring.enable = true;

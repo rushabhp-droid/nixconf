@@ -12,15 +12,9 @@ _: {
         syntaxHighlighting.enable = true;
       };
 
-      starship = {
-        enable = true;
-        enableZshIntegration = true;
-      };
+      starship.enable = true;
 
-      zoxide = {
-        enable = true;
-        enableZshIntegration = true;
-      };
+      zoxide.enable = true;
 
       fzf = {
         enable = true;
@@ -29,7 +23,6 @@ _: {
 
       eza = {
         enable = true;
-        enableZshIntegration = true;
         icons = "auto";
         extraOptions = [
           "--group-directories-first"

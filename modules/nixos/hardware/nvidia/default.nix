@@ -1,10 +1,10 @@
 _: {
   flake.nixosModules.nvidia = _: {
-    hardware.graphics.enable = true;
     services.xserver.videoDrivers = ["nvidia"];
 
     hardware.nvidia = {
       open = true;
+      # Complementary with cardwired: eBPF LSM blocks stray wakeups so D3cold stays engaged
       powerManagement = {
         enable = true;
         finegrained = true;
@@ -15,10 +15,6 @@ _: {
         enableOffloadCmd = true;
       };
     };
-
-    boot.kernelParams = [
-      "lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
-    ];
 
     services.cardwired = {
       enable = true;

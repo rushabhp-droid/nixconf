@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.nixosModules.arma-mouse = {...}: {
+  flake.nixosModules.arma-mouse = _: {
     imports = [inputs.armamouse.nixosModules.default];
     programs.armamouse = {
       enable = true;

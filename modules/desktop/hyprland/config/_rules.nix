@@ -4,6 +4,7 @@ in {
   wayland.windowManager.hyprland.settings = {
     window_rule = [
       {
+        name = "float-noctalia";
         match = {
           class = "dev.noctalia.Noctalia";
         };

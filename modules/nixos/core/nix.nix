@@ -5,8 +5,6 @@ _: {
       optimise.automatic = true;
 
       settings = {
-        auto-optimise-store = true;
-
         trusted-users = [
           "root"
           "@wheel"
@@ -36,7 +34,6 @@ _: {
       enable = true;
       clean = {
         enable = true;
-        dates = "weekly";
         extraArgs = "--keep-since 4d --keep 3";
       };
     };

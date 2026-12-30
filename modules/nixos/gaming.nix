@@ -1,14 +1,13 @@
-{
-  inputs,
-  self,
-  ...
-}: {
+{inputs, ...}: let
+  horizonBuildId = inputs.horizon.rev or "dirty";
+in {
   flake.nixosModules.gaming = {pkgs, ...}: {
     nixpkgs.overlays = [
       inputs.horizon.overlays.default
       (_final: prev: {
         horizon-client = prev.horizon-client.overrideAttrs {
-          HORIZON_GAME_BUILD_ID = inputs.horizon.rev;
+          HORIZON_GAME_BUILD_ID = horizonBuildId;
+          # Overrides upstream cargoBuildFlags to select client binaries only; re-check on Horizon updates
           cargoBuildFlags = [
             "--package=horizon-game"
             "--bin=horizon-client"
@@ -18,7 +17,7 @@
         };
 
         horizon-prepare = prev.horizon-prepare.overrideAttrs {
-          HORIZON_GAME_BUILD_ID = inputs.horizon.rev;
+          HORIZON_GAME_BUILD_ID = horizonBuildId;
         };
       })
     ];
@@ -31,8 +30,6 @@
         enable = true;
         protontricks.enable = true;
         gamescopeSession.enable = true;
-        remotePlay.openFirewall = true;
-        localNetworkGameTransfers.openFirewall = true;
         extraCompatPackages = [pkgs.proton-ge-bin];
       };
 
@@ -54,8 +51,7 @@
       pkgs.faugus-launcher
       pkgs.umu-launcher
 
-      ## Minecraft Launchers
-      self.packages.${pkgs.stdenv.hostPlatform.system}.horizon-launcher
+      ## Minecraft
       pkgs.horizon-client
       pkgs.horizon-prepare
 

@@ -81,6 +81,7 @@
 
     armamouse = {
       url = "github:rushabhp-droid/ArmaMouse";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     llm-agents = {

@@ -34,12 +34,14 @@
       # Desktop
       self.nixosModules.hyprland
       self.nixosModules.noctaliaGreeter
+      self.nixosModules.zen-browser
 
       # Hardware
       self.nixosModules.intel
       self.nixosModules.bluetooth
       self.nixosModules.nvidia
-      self.nixosModules.power
+      # self.nixosModules.power
+      self.nixosModules.tlp
       self.nixosModules.arma-mouse
     ];
 

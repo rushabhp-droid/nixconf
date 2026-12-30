@@ -1,10 +1,12 @@
-_: {
+_: let
+  dnsServers = [
+    "9.9.9.9#dns.quad9.net"
+    "1.1.1.1#one.one.one.one"
+  ];
+in {
   flake.nixosModules.core = _: {
     networking = {
-      nameservers = [
-        "9.9.9.9#dns.quad9.net"
-        "1.1.1.1#one.one.one.one"
-      ];
+      nameservers = dnsServers;
 
       networkmanager = {
         enable = true;
@@ -20,10 +22,7 @@ _: {
         DNSSEC = "allow-downgrade";
         DNSOverTLS = "opportunistic";
         Domains = ["~."];
-        FallbackDNS = [
-          "9.9.9.9#dns.quad9.net"
-          "1.1.1.1#one.one.one.one"
-        ];
+        FallbackDNS = dnsServers;
       };
     };
 
