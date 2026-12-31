@@ -1,0 +1,35 @@
+name: Build and push to Cachix
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    # Use `ubuntu-latest` or your self-hosted runner label
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: https://github.com/actions/checkout@v4
+
+      - name: Install Nix
+        uses: https://github.com/cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            extra-substituters = https://cache.lantian.pub/lantian https://hyprland.cachix.org https://kryptoaries.cachix.org https://noctalia.cachix.org
+            extra-trusted-public-keys = lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc= kryptoaries.cachix.org-1:PwznV/t/x6x6DSrO/AgobYPrCmvCF78uPR3Cg7jZ3j0= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
+
+      - name: Setup Cachix
+        uses: https://github.com/cachix/cachix-action@v17
+        with:
+          name: kryptoaries
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      - name: Build
+        run: |
+          nix flake check
+          # Uncomment and replace <HOST> to build & cache a NixOS system closure:
+          # nix build --no-link .#nixosConfigurations.<HOST>.config.system.build.toplevel
