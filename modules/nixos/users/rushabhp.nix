@@ -29,7 +29,6 @@
       self.homeModules.hyprland
       self.homeModules.noctalia
       self.homeModules.theme
-      # self.homeModules.secrets
 
       self.homeModules.llms
       self.homeModules.obsidian

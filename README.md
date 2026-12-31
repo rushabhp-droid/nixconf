@@ -11,18 +11,16 @@ Another NixOS Configuration based on the [dendritic pattern](https://github.com/
 ## Install
 
 ```sh
-# Clone the config
-nix-shell -p git --run "git clone https://codeberg.org/kryptoaries/nixconf.git /tmp/nixconf"
-cd /tmp/nixconf
-
 # Disk Partitioning
 sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
   --mode destroy,format,mount \
-  --flake .#israel
+  --flake github:rushabhp-droid/nixconf#israel
 
 # Install NixOS
-sudo nixos-install --flake .#israel --accept-flake-config
+sudo nixos-install --flake github:rushabhp-droid/nixconf#israel --accept-flake-config
 ```
+
+> NOTE: No user or root password (or SSH key) is configured in this flake. Set credentials before logging in (e.g. `sudo passwd rushabhp`, `sudo passwd root`).
 
 ## Flake Modules Used
 
@@ -31,15 +29,17 @@ sudo nixos-install --flake .#israel --accept-flake-config
 - [disko](https://github.com/nix-community/disko) declarative disk configuration
 - [treefmt-nix](https://github.com/numtide/treefmt-nix) handles the formatting (run: `nix fmt`)
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
-- [sops-nix](https://github.com/Mic92/sops-nix) atomic secret provisioning
 - [librepods-next](https://github.com/rushabhp-droid/librepods-next) AirPods manager for Linux (native PipeWire, TOML config)
 
 ## Project Tree
 
 ```
 nixconf
+├── .github
+│   └── workflows
+│       └── cachix.yml
 ├── .gitignore
-├── .sops.yaml
+├── AGENTS.md
 ├── flake.lock
 ├── flake.nix
 ├── modules
@@ -86,7 +86,6 @@ nixconf
 │       │   ├── kernel.nix
 │       │   ├── networking.nix
 │       │   ├── nix.nix
-│       │   ├── secrets.nix
 │       │   └── sound.nix
 │       ├── flatpak.nix
 │       ├── gaming.nix
@@ -102,13 +101,15 @@ nixconf
 │       │   └── rushabhp.nix
 │       └── zram.nix
 ├── packages
+│   ├── hyprland-arr
+│   │   ├── default.nix
+│   │   └── scripts
+│   │       └── arr.sh
 │   ├── obsidian-git
 │   │   └── default.nix
-│   └── templater-obsidian
+│   └── obsidian-templater
 │       └── default.nix
 ├── README.md
-├── secrets
-│   └── secrets.yaml
 └── wallpapers
     └── office-computer.png
 ```
