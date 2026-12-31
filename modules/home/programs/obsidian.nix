@@ -15,7 +15,7 @@ _: {
         };
 
         communityPlugins = [
-          (pkgs.callPackage ../../../packages/templater-obsidian {})
+          (pkgs.callPackage ../../../packages/obsidian-templater {})
           (pkgs.callPackage ../../../packages/obsidian-git {})
         ];
       };
