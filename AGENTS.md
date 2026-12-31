@@ -1,6 +1,7 @@
 # AGENTS.md
 
 ## Architecture (dendritic flake)
+
 - `flake.nix` is only inputs + `inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree [./modules])`. Every `.nix` file under `modules/` is auto-imported; there is no central imports list. Expose new config as `flake.nixosModules.<name>`, `flake.homeModules.<name>`, `perSystem`, etc.
 - Multiple files defining the same `flake.nixosModules.<name>` or `flake.homeModules.<name>` are merged by flake-parts. Grep for the attribute name, not just the filename (e.g. `core` across `modules/nixos/core/*.nix`, `israelConfig` in `configuration.nix` + `hardware.nix`, `hyprland`).
 - Only host is `israel`: `modules/hosts/israel/default.nix` builds it from `self.nixosModules.israelConfig`; `configuration.nix` lists the imports, `disko.nix` owns the `/dev/nvme0n1` Btrfs subvolumes (`@`, `@home`, `@nix`, `@log`).
@@ -9,6 +10,7 @@
 - Only `x86_64-linux` is supported (`modules/flake-parts/systems.nix`).
 
 ## Commands
+
 - `nix flake check` — main verification; CI runs this (`.github/workflows/cachix.yml`), checking `treefmt` + `pre-commit` and evaluating `nixosConfigurations.israel`. Passes locally without secrets.
 - `nix fmt` — treefmt with alejandra, statix, deadnix, prettier (`projectRootFile = "flake.nix"`).
 - `nix develop` — devShell installs the treefmt pre-commit hook via `shellHook` (`modules/flake-parts/git-hooks.nix`).
@@ -17,6 +19,7 @@
 - Install: `sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode destroy,format,mount --flake github:rushabhp-droid/nixconf#israel`, then `sudo nixos-install --flake github:rushabhp-droid/nixconf#israel --accept-flake-config` (accepts the Cachix substituters in `flake.nix` `nixConfig`).
 
 ## Gotchas
+
 - No user/root password or SSH key is configured (`sops-nix` was removed); `users.mutableUsers` defaults to true, so `passwd` changes persist across rebuilds.
 - Hyprland is split: the NixOS module (`modules/desktop/hyprland/default.nix`) supplies the package from `inputs.hyprland` with `withUWSM = true`, while the home module sets `package = null; portalPackage = null; systemd.enable = false`. Put Hyprland settings in `modules/desktop/hyprland/config/_*.nix`, explicitly imported by `config/default.nix`.
 - CI is GitHub Actions only (`.github/workflows/cachix.yml`); `.forgejo/workflows` is empty.
