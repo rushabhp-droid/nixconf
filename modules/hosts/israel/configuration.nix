@@ -64,7 +64,12 @@
     ];
 
     home-manager.sharedModules = [
-      {
+      ({pkgs, ...}: let
+        hyprlandPkg = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+        hyprlandArr = pkgs.callPackage ../../../packages/hyprland-arr {
+          hyprland = hyprlandPkg;
+        };
+      in {
         wayland.windowManager.hyprland.settings.monitor = [
           {
             output = "eDP-1";
@@ -73,7 +78,26 @@
             scale = 1.0;
           }
         ];
-      }
+
+        systemd.user.services.hyprland-arr = {
+          Unit = {
+            Description = "Switch eDP-1 refresh rate between 60Hz (BAT) and 144Hz (AC)";
+            PartOf = ["graphical-session.target"];
+            After = ["graphical-session.target"];
+            ConditionEnvironment = "HYPRLAND_INSTANCE_SIGNATURE";
+          };
+
+          Service = {
+            ExecStart = "${hyprlandArr}/bin/hyprland-arr";
+            Restart = "on-failure";
+            RestartSec = 2;
+          };
+
+          Install = {
+            WantedBy = ["graphical-session.target"];
+          };
+        };
+      })
     ];
 
     system.stateVersion = "26.11";
