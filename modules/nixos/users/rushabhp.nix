@@ -31,6 +31,7 @@
       self.homeModules.theme
 
       self.homeModules.llms
+      self.homeModules.librepods
       self.homeModules.obsidian
       self.homeModules.direnv
     ];
