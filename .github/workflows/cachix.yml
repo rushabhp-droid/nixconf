@@ -1,13 +1,6 @@
 name: Build and push to Cachix
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "**/*.md"
-  pull_request:
-    paths-ignore:
-      - "**/*.md"
   workflow_dispatch:
 
 jobs:
@@ -35,5 +28,4 @@ jobs:
         run: nix flake check
 
       - name: Build and push
-        if: github.event_name != 'pull_request'
         run: cachix watch-exec kryptoaries -- nix build --no-link --print-out-paths .#nixosConfigurations.israel.config.system.build.toplevel
