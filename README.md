@@ -3,6 +3,8 @@
 Another NixOS Configuration based on the [dendritic pattern](https://github.com/mightyiam/dendritic).
 
 > NOTE: I am a complete beginner in the nix-language.
+> AI Tools are only used for documentation related tasks.
+> This is manually written by me.
 
 ## Devices
 
