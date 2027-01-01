@@ -1,0 +1,23 @@
+_: {
+  programs.obsidian.defaultSettings.corePlugins = [
+    "file-explorer"
+    "global-search"
+    "switcher"
+    "graph"
+    "backlink"
+    "canvas"
+    "outgoing-link"
+    "tag-pane"
+    "properties"
+    "page-preview"
+    "daily-notes"
+    "note-composer"
+    "command-palette"
+    "editor-status"
+    "bookmarks"
+    "outline"
+    "word-count"
+    "file-recovery"
+    "bases"
+  ];
+}

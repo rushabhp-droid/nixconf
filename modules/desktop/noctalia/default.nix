@@ -11,6 +11,8 @@
       brightnessctl
       wlsunset
       cava
+      # Required by the obsidian community template apply.sh hook
+      python3
     ];
 
     programs.noctalia = {
