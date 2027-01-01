@@ -30,6 +30,8 @@
       self.homeModules.noctalia
       self.homeModules.theme
 
+      self.homeModules.spotify
+
       self.homeModules.llms
       self.homeModules.librepods
       self.homeModules.obsidian

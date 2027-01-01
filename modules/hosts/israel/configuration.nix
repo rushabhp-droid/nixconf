@@ -59,7 +59,7 @@
 
     # Flatpak Packages
     services.flatpak.packages = [
-      "com.spotify.Client"
+      "de.wwwtech.gitte"
     ];
 
     home-manager.sharedModules = [
