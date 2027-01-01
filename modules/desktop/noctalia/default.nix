@@ -56,7 +56,7 @@
         };
         wallpaper = {
           enabled = true;
-          default.path = "${../../../wallpapers/office-computer.png}";
+          default.path = "${../../../wallpapers/glitch-cat-art.png}";
         };
         lockscreen = {
           enabled = true;
