@@ -32,6 +32,7 @@
 
       self.homeModules.llms
       self.homeModules.obsidian
+      self.homeModules.direnv
     ];
 
     home = {
