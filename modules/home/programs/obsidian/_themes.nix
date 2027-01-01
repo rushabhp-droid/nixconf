@@ -1,5 +1,5 @@
 {pkgs, ...}: {
   programs.obsidian.defaultSettings.themes = [
-    (pkgs.callPackage ../../../../packages/obsidian-flexoki {})
+    (pkgs.callPackage ../../../../packages/obsidian/themes/flexoki {})
   ];
 }

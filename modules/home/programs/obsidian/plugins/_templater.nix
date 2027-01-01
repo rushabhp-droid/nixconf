@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   programs.obsidian.defaultSettings.communityPlugins = [
     {
-      pkg = pkgs.callPackage ../../../../../packages/obsidian-templater {};
+      pkg = pkgs.callPackage ../../../../../packages/obsidian/plugins/templater {};
       settings = {
         data_version = 2;
         command_timeout = 5;
