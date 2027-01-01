@@ -11,10 +11,10 @@
 
 ## Commands
 
-- `nix flake check` — main verification; CI runs this (`.github/workflows/cachix.yml`), checking `treefmt` + `pre-commit` and evaluating `nixosConfigurations.israel`. Passes locally without secrets.
+- `nix flake check` — main verification; checks `treefmt` + `pre-commit` and evaluates `nixosConfigurations.israel`. Passes locally without secrets.
 - `nix fmt` — treefmt with alejandra, statix, deadnix, prettier (`projectRootFile = "flake.nix"`).
 - `nix develop` — devShell installs the treefmt pre-commit hook via `shellHook` (`modules/flake-parts/git-hooks.nix`).
-- `nix build --no-link .#nixosConfigurations.israel.config.system.build.toplevel` — full system build; commented out in CI, run explicitly for system-level changes.
+- `nix build --no-link --print-out-paths .#nixosConfigurations.israel.config.system.build.toplevel` — full system build; CI (`.github/workflows/cachix.yml`, skips `**/*.md`-only changes) runs `nix flake check`, then builds/pushes this to the `kryptoaries` Cachix cache on `main`/manual runs (not PRs).
 - `nix flake update` — update pinned inputs in `flake.lock` (`nixpkgs` tracks nixos-unstable).
 - Install: `sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode destroy,format,mount --flake github:rushabhp-droid/nixconf#israel`, then `sudo nixos-install --flake github:rushabhp-droid/nixconf#israel --accept-flake-config` (accepts the Cachix substituters in `flake.nix` `nixConfig`).
 
