@@ -135,5 +135,6 @@ nixconf
 ```
 
 ## TODO
+
 - [ ] Secrets Management (sops-nix or agenix)
 - [ ] Add Multiple hosts with respective configurations
