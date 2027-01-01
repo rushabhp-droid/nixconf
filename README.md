@@ -66,11 +66,24 @@ nixconf
 │   │   └── treefmt.nix
 │   ├── home
 │   │   └── programs
+│   │       ├── direnv.nix
 │   │       ├── git.nix
 │   │       ├── helix.nix
 │   │       ├── kitty.nix
 │   │       ├── llms.nix
-│   │       ├── obsidian.nix
+│   │       ├── obsidian
+│   │       │   ├── _appearance.nix
+│   │       │   ├── _core-plugins.nix
+│   │       │   ├── _scripts.nix
+│   │       │   ├── _themes.nix
+│   │       │   ├── _vaults.nix
+│   │       │   ├── default.nix
+│   │       │   ├── plugins
+│   │       │   │   ├── _git.nix
+│   │       │   │   ├── _style-manager.nix
+│   │       │   │   └── _templater.nix
+│   │       │   └── scripts
+│   │       │       └── table_of_contents.js
 │   │       ├── zen.nix
 │   │       └── zsh.nix
 │   ├── hosts
@@ -105,11 +118,20 @@ nixconf
 │   │   ├── default.nix
 │   │   └── scripts
 │   │       └── arr.sh
+│   ├── obsidian-flexoki
+│   │   └── default.nix
 │   ├── obsidian-git
+│   │   └── default.nix
+│   ├── obsidian-style-manager
 │   │   └── default.nix
 │   └── obsidian-templater
 │       └── default.nix
 ├── README.md
 └── wallpapers
+    ├── glitch-cat-art.png
     └── office-computer.png
 ```
+
+## TODO
+- [ ] Secrets Management (sops-nix or agenix)
+- [ ] Add Multiple hosts with respective configurations

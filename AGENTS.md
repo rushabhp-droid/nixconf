@@ -22,5 +22,5 @@
 
 - No user/root password or SSH key is configured (`sops-nix` was removed); `users.mutableUsers` defaults to true, so `passwd` changes persist across rebuilds.
 - Hyprland is split: the NixOS module (`modules/desktop/hyprland/default.nix`) supplies the package from `inputs.hyprland` with `withUWSM = true`, while the home module sets `package = null; portalPackage = null; systemd.enable = false`. Put Hyprland settings in `modules/desktop/hyprland/config/_*.nix`, explicitly imported by `config/default.nix`.
-- CI is GitHub Actions only (`.github/workflows/cachix.yml`); `.forgejo/workflows` is empty.
+- CI is GitHub Actions only (`.github/workflows/cachix.yml`).
 - `zen-browser` intentionally follows root `nixpkgs` for Firefox compatibility (see comment in `flake.nix`).
