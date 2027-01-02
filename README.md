@@ -46,19 +46,9 @@ nixconf
 ├── flake.nix
 ├── modules
 │   ├── desktop
-│   │   ├── hyprland
-│   │   │   ├── config
-│   │   │   │   ├── _animations.nix
-│   │   │   │   ├── _binds.nix
-│   │   │   │   ├── _general.nix
-│   │   │   │   ├── _input.nix
-│   │   │   │   ├── _misc.nix
-│   │   │   │   ├── _rules.nix
-│   │   │   │   └── default.nix
-│   │   │   └── default.nix
-│   │   ├── noctalia
+│   │   ├── pollen
 │   │   │   ├── default.nix
-│   │   │   └── greeter.nix
+│   │   │   └── home.nix
 │   │   └── theme.nix
 │   ├── flake-parts
 │   │   ├── disko.nix
@@ -116,10 +106,6 @@ nixconf
 │       │   └── rushabhp.nix
 │       └── zram.nix
 ├── packages
-│   ├── hyprland-arr
-│   │   ├── default.nix
-│   │   └── scripts
-│   │       └── arr.sh
 │   ├── obsidian-flexoki
 │   │   └── default.nix
 │   ├── obsidian-git

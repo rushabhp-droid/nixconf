@@ -31,8 +31,7 @@
       self.nixosModules.gaming
 
       # Desktop
-      self.nixosModules.hyprland
-      self.nixosModules.noctaliaGreeter
+      self.nixosModules.pollen
 
       # Hardware
       self.nixosModules.intel
@@ -64,36 +63,13 @@
 
     home-manager.sharedModules = [
       ({pkgs, ...}: let
-        hyprlandPkg = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-        hyprlandArr = pkgs.callPackage ../../../packages/hyprland-arr {
-          hyprland = hyprlandPkg;
-        };
+        tomlFormat = pkgs.formats.toml {};
       in {
-        wayland.windowManager.hyprland.settings.monitor = [
-          {
-            output = "eDP-1";
+        xdg.configFile."umbriel/host.toml".source = tomlFormat.generate "umbriel-host.toml" {
+          output."eDP-1" = {
             mode = "1920x1080@144";
-            position = "0x0";
+            position = [0 0];
             scale = 1.0;
-          }
-        ];
-
-        systemd.user.services.hyprland-arr = {
-          Unit = {
-            Description = "Switch eDP-1 refresh rate between 60Hz (BAT) and 144Hz (AC)";
-            PartOf = ["graphical-session.target"];
-            After = ["graphical-session.target"];
-            ConditionEnvironment = "HYPRLAND_INSTANCE_SIGNATURE";
-          };
-
-          Service = {
-            ExecStart = "${hyprlandArr}/bin/hyprland-arr";
-            Restart = "on-failure";
-            RestartSec = 2;
-          };
-
-          Install = {
-            WantedBy = ["graphical-session.target"];
           };
         };
       })

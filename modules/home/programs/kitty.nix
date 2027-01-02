@@ -10,7 +10,7 @@ _: {
         background_opacity = 0.85;
       };
       extraConfig = ''
-        globinclude themes/noctalia.conf
+        globinclude themes/pollen-theme.conf
       '';
     };
   };

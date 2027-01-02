@@ -13,7 +13,7 @@ _: {
 
       tlp = {
         enable = true;
-        # Power-profiles-daemon compatible D-Bus interface (works with Noctalia/desktop widgets)
+        # Power-profiles-daemon compatible D-Bus interface (works with Pollen/desktop widgets)
         pd.enable = true;
         settings = {
           CPU_SCALING_GOVERNOR_ON_AC = "performance";

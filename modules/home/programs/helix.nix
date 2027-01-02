@@ -7,7 +7,7 @@ _: {
         pkgs.alejandra
       ];
       settings = {
-        theme = "noctalia";
+        theme = "pollen-theme";
       };
       languages = {
         language = [

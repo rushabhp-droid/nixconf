@@ -3,10 +3,10 @@
 ## Architecture (dendritic flake)
 
 - `flake.nix` is only inputs + `inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree [./modules])`. Every `.nix` file under `modules/` is auto-imported; there is no central imports list. Expose new config as `flake.nixosModules.<name>`, `flake.homeModules.<name>`, `perSystem`, etc.
-- Multiple files defining the same `flake.nixosModules.<name>` or `flake.homeModules.<name>` are merged by flake-parts. Grep for the attribute name, not just the filename (e.g. `core` across `modules/nixos/core/*.nix`, `israelConfig` in `configuration.nix` + `hardware.nix`, `hyprland`).
+- Multiple files defining the same `flake.nixosModules.<name>` or `flake.homeModules.<name>` are merged by flake-parts. Grep for the attribute name, not just the filename (e.g. `core` across `modules/nixos/core/*.nix`, `israelConfig` in `configuration.nix` + `hardware.nix`, `pollen`).
 - Only host is `israel`: `modules/hosts/israel/default.nix` builds it from `self.nixosModules.israelConfig`; `configuration.nix` lists the imports, `disko.nix` owns the `/dev/nvme0n1` Btrfs subvolumes (`@`, `@home`, `@nix`, `@log`).
 - Home-manager is wired through a NixOS module (`modules/flake-parts/home-manager.nix`: `useGlobalPkgs`, `useUserPackages`, `backupFileExtension = "bak"`). `modules/nixos/users/rushabhp.nix` sets `home-manager.users.rushabhp = self.homeModules.users-rushabhp`, which imports the `flake.homeModules.*`; there are no `homeConfigurations` outputs.
-- `packages/` holds local `pkgs.callPackage` derivations, not flake `packages.*` outputs: `hyprland-arr` (passed `hyprland` from `inputs.hyprland`), `obsidian-git`, `obsidian-templater` (fetched GitHub release assets).
+- `packages/` holds local `pkgs.callPackage` derivations, not flake `packages.*` outputs: `obsidian-flexoki`, `obsidian-git`, `obsidian-style-manager`, `obsidian-templater` (fetched GitHub release assets).
 - Only `x86_64-linux` is supported (`modules/flake-parts/systems.nix`).
 
 ## Commands
@@ -21,6 +21,6 @@
 ## Gotchas
 
 - No user/root password or SSH key is configured (`sops-nix` was removed); `users.mutableUsers` defaults to true, so `passwd` changes persist across rebuilds.
-- Hyprland is split: the NixOS module (`modules/desktop/hyprland/default.nix`) supplies the package from `inputs.hyprland` with `withUWSM = true`, while the home module sets `package = null; portalPackage = null; systemd.enable = false`. Put Hyprland settings in `modules/desktop/hyprland/config/_*.nix`, explicitly imported by `config/default.nix`.
+- Pollen/Umbriel is split: the NixOS module (`modules/desktop/pollen/default.nix`) installs Umbriel, Pollen Desktop, Luciole, and packages `pollen-greeter` with `-Dgreeter_init=custom` for the `pollen-login` display manager, while the home module (`modules/desktop/pollen/home.nix`) manages user packages and declarative `~/.config/pollen/config.toml` and `~/.config/umbriel/config.toml` (which optionally includes `pollen-theme.toml` and host-specific `host.toml`).
 - CI is GitHub Actions only (`.github/workflows/cachix.yml`).
 - `zen-browser` intentionally follows root `nixpkgs` for Firefox compatibility (see comment in `flake.nix`).

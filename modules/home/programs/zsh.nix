@@ -35,7 +35,7 @@ _: {
       btop = {
         enable = true;
         settings = {
-          color_theme = "noctalia";
+          color_theme = "pollen-theme";
           theme_background = false;
         };
       };

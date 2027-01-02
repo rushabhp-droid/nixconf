@@ -11,7 +11,6 @@ in {
       size = cursorSize;
       gtk.enable = true;
       x11.enable = true;
-      hyprcursor.enable = true;
     };
 
     gtk = {
@@ -27,12 +26,5 @@ in {
       cursor-theme = cursorTheme;
       cursor-size = cursorSize;
     };
-
-    xdg.configFile."uwsm/env-hyprland".text = ''
-      export XCURSOR_THEME=${cursorTheme}
-      export XCURSOR_SIZE=${toString cursorSize}
-      export HYPRCURSOR_THEME=${cursorTheme}
-      export HYPRCURSOR_SIZE=${toString cursorSize}
-    '';
   };
 }

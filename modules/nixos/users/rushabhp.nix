@@ -26,8 +26,7 @@
       self.homeModules.kitty
       self.homeModules.zsh
       self.homeModules.zen-browser
-      self.homeModules.hyprland
-      self.homeModules.noctalia
+      self.homeModules.pollen
       self.homeModules.theme
 
       self.homeModules.spotify
