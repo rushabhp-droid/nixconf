@@ -19,6 +19,11 @@
       {
         networking.hostName = "israel";
 
+        nix.settings = {
+          max-jobs = 2;
+          cores = 4;
+        };
+
         # BTRFS
         services = {
           btrfs.autoScrub = {

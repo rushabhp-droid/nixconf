@@ -12,8 +12,13 @@
 
     programs.noctalia = {
       enable = true;
+      systemd.enable = true;
       settings = {
-        shell.polkit_agent = true;
+        shell = {
+          polkit_agent = true;
+          niri_overview_type_to_launch_enabled = true;
+          niri_overview_close_on_launch_enabled = true;
+        };
 
         theme = {
           mode = "dark";
@@ -41,6 +46,18 @@
         wallpaper = {
           enabled = true;
           default.path = "${self + "/wallpapers/couch-winter-sky.jpg"}";
+        };
+
+        backdrop = {
+          enabled = true;
+          blur_intensity = 0.5;
+          tint_intensity = 0.3;
+        };
+
+        nightlight = {
+          enabled = true;
+          temperature_day = 6500;
+          temperature_night = 4000;
         };
 
         lockscreen = {

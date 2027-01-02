@@ -105,14 +105,15 @@
       grim
       slurp
       brightnessctl
-      wlsunset
       cava
       # Required by community template hooks
       python3
     ];
 
     xdg.configFile."niri/config.kdl".text = ''
-      spawn-at-startup "noctalia"
+      hotkey-overlay {
+          skip-at-startup
+      }
 
       input {
           keyboard {
@@ -185,6 +186,12 @@
           open-floating true
       }
 
+      // Blurred Noctalia wallpaper in Niri overview backdrop.
+      layer-rule {
+          match namespace="^noctalia-backdrop"
+          place-within-backdrop true
+      }
+
       // Noctalia surface blur without xray sampling.
       layer-rule {
           match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
@@ -214,6 +221,11 @@
           Mod+F { fullscreen-window; }
           Mod+Shift+F { maximize-column; }
           Mod+R { switch-preset-column-width; }
+          Mod+Minus { set-column-width "-10%"; }
+          Mod+Equal { set-column-width "+10%"; }
+          Mod+BracketLeft { consume-or-expel-window-left; }
+          Mod+BracketRight { consume-or-expel-window-right; }
+          Mod+Tab { focus-workspace-previous; }
           Mod+O { toggle-overview; }
           Mod+Ctrl+L { spawn "noctalia" "msg" "session" "lock"; }
 
