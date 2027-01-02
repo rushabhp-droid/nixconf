@@ -6,9 +6,8 @@
       service.enable = true;
       settings = {
         app = {
-          start_page = "sensor";
           active_profile = "gaming";
-          auto_apply_on_connect = true;
+          sync_mode = "apply";
         };
 
         gaming_preset = {
@@ -31,7 +30,6 @@
 
         service = {
           poll_interval_secs = 5;
-          sync_mode = "apply";
           sync_on_config_change = true;
         };
       };
