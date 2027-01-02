@@ -13,6 +13,7 @@
 
       # Core
       self.nixosModules.core
+      self.nixosModules.sops
       self.nixosModules.cachyos-kernel
 
       self.nixosModules.zram

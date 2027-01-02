@@ -1,8 +1,27 @@
 _: {
-  flake.nixosModules.core = _: {
+  flake.nixosModules.core = {config, ...}: {
     nixpkgs.config.allowUnfree = true;
+
+    sops = {
+      secrets."github-access" = {};
+
+      templates."nix-access-tokens.conf" = {
+        path = "/etc/nix/access-tokens.conf";
+        owner = "root";
+        group = "wheel";
+        mode = "0440";
+        content = ''
+          access-tokens = github.com=${config.sops.placeholder."github-access"}
+        '';
+      };
+    };
+
     nix = {
       optimise.automatic = true;
+
+      extraOptions = ''
+        !include ${config.sops.templates."nix-access-tokens.conf".path}
+      '';
 
       settings = {
         trusted-users = [
