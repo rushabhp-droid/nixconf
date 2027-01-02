@@ -393,6 +393,19 @@
     },
     "nixpkgs_4": {
       "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs_5": {
+      "locked": {
         "lastModified": 1798271609,
         "narHash": "sha256-ImXzMF0uU8QIoXfKlrcpfTsa22ICVBPxGHyh2TgRhAQ=",
         "rev": "08188e72276848880a783b2a36619fe3766f3173",
@@ -406,20 +419,19 @@
     },
     "pollen": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798899975,
-        "narHash": "sha256-f+6y+1+05rhIMWfOT9x1LnCktkxR8uvpYQz6f8jYSYA=",
+        "lastModified": 1798901092,
+        "narHash": "sha256-HcMrcWLG53MkuvW7T1NYIWDmEYZVv7dP8t+4wTJBbbM=",
         "owner": "noctalia-dev",
         "repo": "pollen",
-        "rev": "c4318b8d2cbfd67771e98cb4f3e69f729cd8b9cc",
+        "rev": "7409fd84feee1a7c13727c22bbe8d598a5c84319",
         "type": "github"
       },
       "original": {
         "owner": "noctalia-dev",
+        "ref": "cachix",
         "repo": "pollen",
         "type": "github"
       }
@@ -483,7 +495,7 @@
     },
     "spicetify-nix": {
       "inputs": {
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs_5",
         "systems": "systems_3"
       },
       "locked": {
