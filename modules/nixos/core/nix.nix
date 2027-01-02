@@ -21,6 +21,7 @@ _: {
           "https://kryptoaries.cachix.org"
           "https://noctalia.cachix.org"
           "https://armamouse.cachix.org"
+          "https://librepods.cachix.org"
         ];
         extra-trusted-public-keys = [
           "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
@@ -28,6 +29,7 @@ _: {
           "kryptoaries.cachix.org-1:PwznV/t/x6x6DSrO/AgobYPrCmvCF78uPR3Cg7jZ3j0="
           "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
           "armamouse.cachix.org-1:wzb44s6nQEhWMEj1xlMj1P2D8fqU6/LfET3Cy8Zg5l8="
+          "librepods.cachix.org-1:2eOZiart+/IfMpayagdo3tylNTxqmb5qyxqDDALui2w="
         ];
       };
     };
