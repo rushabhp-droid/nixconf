@@ -19,6 +19,9 @@
       packages.luciole
       packages.pollen-calc
       pkgs.kitty # Terminal opened by Super + Return
+      pkgs.gpu-screen-recorder # Screen recording and replay
+      pkgs.libheif # HEIF/AVIF CLI tools
+      pkgs.libheif.out # HEIF/AVIF thumbnailer entry for Luciole
     ];
 
     services.displayManager = {

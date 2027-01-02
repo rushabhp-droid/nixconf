@@ -46,7 +46,6 @@
       papers
       adw-gtk3
       nwg-look
-      qt6Packages.qt6ct
       ddcutil
       xdg-user-dirs
       sound-theme-freedesktop
