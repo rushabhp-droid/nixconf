@@ -59,7 +59,7 @@
         };
         wallpaper = {
           enabled = true;
-          default.path = "${../../../wallpapers/glitch-cat-art.png}";
+          default.path = "${../../../wallpapers/couch-winter-sky.jpg}";
         };
         lockscreen = {
           enabled = true;
