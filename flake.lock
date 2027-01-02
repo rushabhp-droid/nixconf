@@ -41,11 +41,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798875520,
-        "narHash": "sha256-LezH+Q7ldXRbzid4HjGw1TqTczDVTPW1HvLmWcM/wWc=",
+        "lastModified": 1798888074,
+        "narHash": "sha256-gz5UEi4vqeNhciTnhVJuiCn65TzDcemXTAI5bf/gEF4=",
         "owner": "rushabhp-droid",
         "repo": "ArmaMouse",
-        "rev": "157b21913ef2ce07d46f1d9a120c2a82b0aebc42",
+        "rev": "b176579f575eac2be3bdacf72c515c0a9fc29ea8",
         "type": "github"
       },
       "original": {
@@ -682,11 +682,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1798866774,
-        "narHash": "sha256-j31GPWl4Tyz9WfWDKSb5J6Tr+FOHHXODh46CWZZ0WEM=",
+        "lastModified": 1798888890,
+        "narHash": "sha256-b2iObpRQk2sGgW2VR2qXJXjX8lil34//Wt3y/Igsyco=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "04dafa689d251a4fcd2abc9d1d34b6cc4d30d351",
+        "rev": "1200139bf6dcafe74c70ac2ce0e4a7e86d388501",
         "type": "github"
       },
       "original": {
