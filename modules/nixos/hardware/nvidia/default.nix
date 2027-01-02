@@ -16,6 +16,12 @@ _: {
       };
     };
 
+    # NixOS only enables runtime PM for NVIDIA VGA/3D classes (0x030000/0x030200),
+    # not the companion HD Audio function (0x040300) sharing the same PCIe slot.
+    services.udev.extraRules = ''
+      ACTION=="add|bind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", TEST=="power/control", ATTR{power/control}="auto"
+    '';
+
     services.cardwired = {
       enable = true;
       settings = {

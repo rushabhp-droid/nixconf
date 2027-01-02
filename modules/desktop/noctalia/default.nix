@@ -9,7 +9,6 @@
       grim
       slurp
       brightnessctl
-      wlsunset
       cava
       # Required by the obsidian community template apply.sh hook
       python3
@@ -21,16 +20,44 @@
 
       settings = {
         bar = {
+          order = ["default"];
           default = {
+            position = "top";
             background_opacity = 0.65;
+            start = ["workspaces"];
+            center = ["clock"];
+            end = [
+              "tray"
+              "volume"
+              "network"
+              "battery"
+              "control-center"
+            ];
           };
         };
         shell = {
           polkit_agent = true;
         };
         widget = {
+          workspaces = {
+            type = "workspaces";
+            style = "minimal";
+            show_labels = true;
+            label_source = "id";
+          };
+          tray = {
+            peek = true;
+          };
+          volume = {
+            peek = true;
+          };
           network = {
             show_label = false;
+            peek = true;
+          };
+          battery = {
+            display_mode = "glyph";
+            peek = true;
           };
         };
         theme = {
@@ -56,7 +83,13 @@
         };
         wallpaper = {
           enabled = true;
-          default.path = "${../../../wallpapers/couch-winter-sky.jpg}";
+          directory = "${inputs.wallpapers}";
+          default.path = "${inputs.wallpapers}/couch-winter-sky.jpg";
+        };
+        nightlight = {
+          enabled = true;
+          temperature_day = 6500;
+          temperature_night = 4000;
         };
         lockscreen = {
           enabled = true;

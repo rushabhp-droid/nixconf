@@ -906,6 +906,7 @@
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
         "treefmt-nix": "treefmt-nix_2",
+        "wallpapers": "wallpapers",
         "zen-browser": "zen-browser"
       }
     },
@@ -1063,6 +1064,22 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "wallpapers": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798918090,
+        "narHash": "sha256-wcn5yYi2EHXZPN/ISD7FrgeifU/qaV1PKHTLyQ0881Y=",
+        "owner": "rushabhp-droid",
+        "repo": "Wallpapers",
+        "rev": "d485ac3cbe0b01fc349fbb7533f941e28ed010c0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rushabhp-droid",
+        "repo": "Wallpapers",
         "type": "github"
       }
     },

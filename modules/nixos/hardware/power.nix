@@ -25,10 +25,10 @@ _: {
           CPU_BOOST_ON_AC = 1;
           CPU_BOOST_ON_BAT = 0;
 
-          PLATFORM_PROFILE_ON_AC = "performance";
-          PLATFORM_PROFILE_ON_BAT = "low-power";
-
           PCIE_ASPM_ON_BAT = "powersupersave";
+
+          # Allow parent PCIe root port and NVIDIA HD Audio to runtime-suspend on AC for D3cold
+          RUNTIME_PM_ENABLE = "00:01.0 01:00.1";
         };
       };
     };

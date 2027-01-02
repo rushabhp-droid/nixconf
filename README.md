@@ -136,34 +136,8 @@ nixconf
 │           └── flexoki
 │               └── default.nix
 ├── README.md
-├── secrets
-│   └── secrets.yaml
-└── wallpapers
-    ├── couch-winter-sky.jpg
-    ├── glitch-cat-art.png
-    ├── nixos
-    │   ├── wallhaven-2y2wg6.png
-    │   ├── wallhaven-gw2mel.png
-    │   ├── wallhaven-m3j7q9.png
-    │   ├── wallhaven-o5ky29.png
-    │   ├── wallhaven-p9pd23.png
-    │   └── wallhaven-yqkrrx.png
-    ├── office-computer.png
-    ├── studio-lights.jpg
-    ├── wallhaven-1qw1zg.jpg
-    ├── wallhaven-1qwxqv.jpg
-    ├── wallhaven-21wzqx.jpg
-    ├── wallhaven-3qy3vv.jpg
-    ├── wallhaven-5yjzv9.jpg
-    ├── wallhaven-8g6eyk.jpg
-    ├── wallhaven-9o7zlk.jpg
-    ├── wallhaven-d8m37m.jpg
-    ├── wallhaven-e8p96k.png
-    ├── wallhaven-lyrx7y.png
-    ├── wallhaven-xe3zkv.jpg
-    ├── wallhaven-zp3oyj.png
-    ├── wallhaven-zp3z2g.jpg
-    └── wallhaven-zp3zeo.jpg
+└── secrets
+    └── secrets.yaml
 ```
 
 ## TODO

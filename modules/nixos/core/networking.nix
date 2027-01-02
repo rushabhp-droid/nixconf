@@ -21,8 +21,7 @@ in {
       settings.Resolve = {
         DNSSEC = "allow-downgrade";
         DNSOverTLS = "opportunistic";
-        Domains = ["~."];
-        FallbackDNS = dnsServers;
+        MulticastDNS = false;
       };
     };
 
