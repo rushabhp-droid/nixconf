@@ -246,11 +246,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798884343,
-        "narHash": "sha256-FgH0L8q+975jYVMVZKXUGDp3aDjywZm0J/TpcwZ5Weg=",
+        "lastModified": 1798900438,
+        "narHash": "sha256-yHU8wA2lPSYcwO4qRzA6iVVZ2ZSqq/BzPWblqxiYK3g=",
         "owner": "rushabhp-droid",
         "repo": "librepods-next",
-        "rev": "d333a6aff2c3fd423a0fcb068395cc568b3dc5cb",
+        "rev": "8f192ac12e1eb36e8001b82a8ddb08a7058a114d",
         "type": "github"
       },
       "original": {
@@ -411,11 +411,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798895554,
-        "narHash": "sha256-rfehPGKk7DHBPQVfu7VgkOMUvQzSZ8MU9QejJcrjOkY=",
+        "lastModified": 1798899975,
+        "narHash": "sha256-f+6y+1+05rhIMWfOT9x1LnCktkxR8uvpYQz6f8jYSYA=",
         "owner": "noctalia-dev",
         "repo": "pollen",
-        "rev": "f96fc7d29a07708fdc62c6d8f6aeaf4f64712132",
+        "rev": "c4318b8d2cbfd67771e98cb4f3e69f729cd8b9cc",
         "type": "github"
       },
       "original": {
