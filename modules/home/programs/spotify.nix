@@ -13,9 +13,11 @@
         rotatingCoverart
         pointer
       ];
-      theme = spicePkgs.themes.comfy {
-        injectThemeJs = false;
-      };
+      theme =
+        spicePkgs.themes.comfy
+        // {
+          injectThemeJs = false;
+        };
       colorScheme = "Lunar";
     };
   };
