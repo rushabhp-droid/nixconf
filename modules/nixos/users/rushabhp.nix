@@ -1,16 +1,29 @@
 {self, ...}: {
-  flake.nixosModules.users-rushabhp = {pkgs, ...}: {
+  flake.nixosModules.users-rushabhp = {
+    config,
+    pkgs,
+    ...
+  }: {
     programs.zsh.enable = true;
 
-    users.users.rushabhp = {
-      description = "Rushabh Patil";
-      isNormalUser = true;
-      shell = pkgs.zsh;
-      extraGroups = [
-        "networkmanager"
-        "wheel"
-        "i2c"
-      ];
+    sops.secrets."rushabhp-password" = {
+      neededForUsers = true;
+    };
+
+    users = {
+      mutableUsers = false;
+
+      users.rushabhp = {
+        description = "Rushabh Patil";
+        isNormalUser = true;
+        shell = pkgs.zsh;
+        hashedPasswordFile = config.sops.secrets."rushabhp-password".path;
+        extraGroups = [
+          "networkmanager"
+          "wheel"
+          "i2c"
+        ];
+      };
     };
 
     home-manager.users.rushabhp = self.homeModules.users-rushabhp;

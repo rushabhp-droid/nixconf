@@ -1,8 +1,27 @@
 _: {
-  flake.nixosModules.core = _: {
+  flake.nixosModules.core = {config, ...}: {
     nixpkgs.config.allowUnfree = true;
+
+    sops = {
+      secrets."github-access" = {};
+
+      templates."nix-access-tokens.conf" = {
+        path = "/etc/nix/access-tokens.conf";
+        owner = "root";
+        group = "wheel";
+        mode = "0440";
+        content = ''
+          access-tokens = github.com=${config.sops.placeholder."github-access"}
+        '';
+      };
+    };
+
     nix = {
       optimise.automatic = true;
+
+      extraOptions = ''
+        !include ${config.sops.templates."nix-access-tokens.conf".path}
+      '';
 
       settings = {
         trusted-users = [
@@ -18,10 +37,14 @@ _: {
         extra-substituters = [
           "https://cache.lantian.pub/lantian"
           "https://kryptoaries.cachix.org"
+          "https://armamouse.cachix.org"
+          "https://librepods.cachix.org"
         ];
         extra-trusted-public-keys = [
           "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
           "kryptoaries.cachix.org-1:PwznV/t/x6x6DSrO/AgobYPrCmvCF78uPR3Cg7jZ3j0="
+          "armamouse.cachix.org-1:wzb44s6nQEhWMEj1xlMj1P2D8fqU6/LfET3Cy8Zg5l8="
+          "librepods.cachix.org-1:2eOZiart+/IfMpayagdo3tylNTxqmb5qyxqDDALui2w="
         ];
       };
     };

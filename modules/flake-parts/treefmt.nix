@@ -3,6 +3,9 @@
 
   perSystem.treefmt = {
     projectRootFile = "flake.nix";
+    settings.global.excludes = [
+      "secrets/**"
+    ];
     programs = {
       # Nix
       alejandra.enable = true;
