@@ -31,6 +31,8 @@ sudo nixos-install --flake github:rushabhp-droid/nixconf#israel --accept-flake-c
 - [disko](https://github.com/nix-community/disko) declarative disk configuration
 - [treefmt-nix](https://github.com/numtide/treefmt-nix) handles the formatting (run: `nix fmt`)
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
+- [pollen](https://github.com/noctalia-dev/pollen) Wayland desktop environment (Umbriel compositor, Pollen Desktop shell, Luciole file manager, and `pollen-greeter`/`pollen-login` display manager)
+- [spicetify-nix](https://github.com/Gerg-L/spicetify-nix) themed Spotify client
 - [librepods-next](https://github.com/rushabhp-droid/librepods-next) AirPods manager for Linux (native PipeWire, TOML config)
 
 ## Project Tree
@@ -76,6 +78,7 @@ nixconf
 │   │       │   │   └── _templater.nix
 │   │       │   └── scripts
 │   │       │       └── table_of_contents.js
+│   │       ├── spotify.nix
 │   │       ├── zen.nix
 │   │       └── zsh.nix
 │   ├── hosts
@@ -106,14 +109,17 @@ nixconf
 │       │   └── rushabhp.nix
 │       └── zram.nix
 ├── packages
-│   ├── obsidian-flexoki
-│   │   └── default.nix
-│   ├── obsidian-git
-│   │   └── default.nix
-│   ├── obsidian-style-manager
-│   │   └── default.nix
-│   └── obsidian-templater
-│       └── default.nix
+│   └── obsidian
+│       ├── plugins
+│       │   ├── git
+│       │   │   └── default.nix
+│       │   ├── style-manager
+│       │   │   └── default.nix
+│       │   └── templater
+│       │       └── default.nix
+│       └── themes
+│           └── flexoki
+│               └── default.nix
 ├── README.md
 └── wallpapers
     ├── glitch-cat-art.png

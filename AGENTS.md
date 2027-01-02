@@ -6,7 +6,7 @@
 - Multiple files defining the same `flake.nixosModules.<name>` or `flake.homeModules.<name>` are merged by flake-parts. Grep for the attribute name, not just the filename (e.g. `core` across `modules/nixos/core/*.nix`, `israelConfig` in `configuration.nix` + `hardware.nix`, `pollen`).
 - Only host is `israel`: `modules/hosts/israel/default.nix` builds it from `self.nixosModules.israelConfig`; `configuration.nix` lists the imports, `disko.nix` owns the `/dev/nvme0n1` Btrfs subvolumes (`@`, `@home`, `@nix`, `@log`).
 - Home-manager is wired through a NixOS module (`modules/flake-parts/home-manager.nix`: `useGlobalPkgs`, `useUserPackages`, `backupFileExtension = "bak"`). `modules/nixos/users/rushabhp.nix` sets `home-manager.users.rushabhp = self.homeModules.users-rushabhp`, which imports the `flake.homeModules.*`; there are no `homeConfigurations` outputs.
-- `packages/` holds local `pkgs.callPackage` derivations, not flake `packages.*` outputs: `obsidian-flexoki`, `obsidian-git`, `obsidian-style-manager`, `obsidian-templater` (fetched GitHub release assets).
+- `packages/` holds local `pkgs.callPackage` derivations, not flake `packages.*` outputs: `packages/obsidian/plugins/{git,style-manager,templater}` and `packages/obsidian/themes/flexoki` (fetched GitHub release assets).
 - Only `x86_64-linux` is supported (`modules/flake-parts/systems.nix`).
 
 ## Commands
@@ -21,6 +21,8 @@
 ## Gotchas
 
 - No user/root password or SSH key is configured (`sops-nix` was removed); `users.mutableUsers` defaults to true, so `passwd` changes persist across rebuilds.
-- Pollen/Umbriel is split: the NixOS module (`modules/desktop/pollen/default.nix`) installs Umbriel, Pollen Desktop, Luciole, and packages `pollen-greeter` with `-Dgreeter_init=custom` for the `pollen-login` display manager, while the home module (`modules/desktop/pollen/home.nix`) manages user packages and declarative `~/.config/pollen/config.toml` and `~/.config/umbriel/config.toml` (which optionally includes `pollen-theme.toml` and host-specific `host.toml`).
+- Pollen/Umbriel is split: the NixOS module (`modules/desktop/pollen/default.nix`) installs Umbriel, Pollen Desktop, Luciole, and packages `pollen-greeter` with `-Dgreeter_init=custom` for the `pollen-login` display manager (`tty1`, dedicated `greeter` user at `/var/lib/greeter`, `pollen-login` + `pollen-login-greeter` PAM services, `autovt@tty1` disabled, `restartIfChanged = false`), while the home module (`modules/desktop/pollen/home.nix`) manages user packages and declarative `~/.config/pollen/config.toml` and `~/.config/umbriel/config.toml` (which optionally includes `pollen-theme.toml` and host-specific `host.toml`).
+- Because declaring `~/.config/umbriel/config.toml` disables Umbriel's built-in default shortcuts and theme include, keep `[include.optional].files = ["pollen-theme.toml", "host.toml"]` and explicit `[keybinds]` there; validate generated configs with `umbriel config validate -c <path>`.
+- `pollen-config.toml` uses community template IDs (`kitty`, `helix`, `btop`) fetched from `noctalia-dev/pollen-templates` at runtime (`pollen-theme` theme names in `zsh.nix`, `kitty.nix`, and `helix.nix`). `qt.platformTheme.name` is intentionally unset so Pollen can manage Qt theming natively.
 - CI is GitHub Actions only (`.github/workflows/cachix.yml`).
 - `zen-browser` intentionally follows root `nixpkgs` for Firefox compatibility (see comment in `flake.nix`).
