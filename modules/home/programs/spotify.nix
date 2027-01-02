@@ -7,13 +7,15 @@
     programs.spicetify = {
       enable = true;
       enabledExtensions = with spicePkgs.extensions; [
-        beautifulLyrics
+        spicyLyrics
       ];
       enabledSnippets = with spicePkgs.snippets; [
         rotatingCoverart
         pointer
       ];
-      theme = spicePkgs.themes.comfy;
+      theme = spicePkgs.themes.comfy {
+        injectThemeJs = false;
+      };
       colorScheme = "Lunar";
     };
   };
