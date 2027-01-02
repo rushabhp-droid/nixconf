@@ -60,8 +60,7 @@ nixconf
 │   │   │   │   └── default.nix
 │   │   │   └── default.nix
 │   │   ├── noctalia
-│   │   │   ├── default.nix
-│   │   │   └── greeter.nix
+│   │   │   └── default.nix
 │   │   └── theme.nix
 │   ├── flake-parts
 │   │   ├── disko.nix

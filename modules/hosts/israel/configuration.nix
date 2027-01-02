@@ -33,7 +33,6 @@
 
       # Desktop
       self.nixosModules.hyprland
-      self.nixosModules.noctaliaGreeter
 
       # Hardware
       self.nixosModules.intel

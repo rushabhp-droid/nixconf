@@ -27,9 +27,6 @@
         };
         shell = {
           polkit_agent = true;
-          greeter_sync = {
-            auto_sync = true;
-          };
         };
         widget = {
           network = {

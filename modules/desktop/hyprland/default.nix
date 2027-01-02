@@ -1,5 +1,9 @@
 {inputs, ...}: {
-  flake.nixosModules.hyprland = {pkgs, ...}: let
+  flake.nixosModules.hyprland = {
+    config,
+    pkgs,
+    ...
+  }: let
     hyprPkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
   in {
     programs.hyprland = {
@@ -7,6 +11,16 @@
       withUWSM = true;
       package = hyprPkgs.hyprland;
       portalPackage = hyprPkgs.xdg-desktop-portal-hyprland;
+    };
+
+    services.displayManager.defaultSession = "hyprland-uwsm";
+    services.greetd = {
+      enable = true;
+      useTextGreeter = true;
+      settings.default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --asterisks --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
+        user = "greeter";
+      };
     };
 
     services.gnome.gnome-keyring.enable = true;
