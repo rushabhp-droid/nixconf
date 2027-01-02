@@ -422,11 +422,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798901092,
-        "narHash": "sha256-HcMrcWLG53MkuvW7T1NYIWDmEYZVv7dP8t+4wTJBbbM=",
+        "lastModified": 1798902349,
+        "narHash": "sha256-oE0A1yYIER19eDu5bdIwLn9wnj2gYljtOsOMVKyysiM=",
         "owner": "noctalia-dev",
         "repo": "pollen",
-        "rev": "7409fd84feee1a7c13727c22bbe8d598a5c84319",
+        "rev": "fe7a193263cbf1936f80a5bbdb634c176828195b",
         "type": "github"
       },
       "original": {

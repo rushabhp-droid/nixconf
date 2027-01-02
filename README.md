@@ -32,7 +32,7 @@ sudo nixos-install --flake github:rushabhp-droid/nixconf#israel --accept-flake-c
 - [treefmt-nix](https://github.com/numtide/treefmt-nix) handles the formatting (run: `nix fmt`)
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
 - [sops-nix](https://github.com/Mic92/sops-nix) declarative secrets management (age)
-- [pollen](https://github.com/noctalia-dev/pollen) Wayland desktop environment (Umbriel compositor, Pollen Desktop shell, Luciole file manager, and `pollen-greeter`/`pollen-login` display manager)
+- [pollen](https://github.com/noctalia-dev/pollen) Wayland desktop environment (Umbriel compositor, Pollen Desktop shell, `pollen-settings`, Luciole file manager, `pollen-calc`, `pinentry-pollen`, and `pollen-greeter`/`pollen-login` display manager)
 - [spicetify-nix](https://github.com/Gerg-L/spicetify-nix) themed Spotify client
 - [librepods-next](https://github.com/rushabhp-droid/librepods-next) AirPods manager for Linux (native PipeWire, TOML config)
 

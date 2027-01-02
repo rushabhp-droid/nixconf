@@ -31,11 +31,14 @@
     };
     systemd.packages = [packages.pollen-session];
 
-    xdg.portal.configPackages = [packages.pollen-session];
-    xdg.portal.extraPortals = [
-      packages.pollen-desktop
-      packages.luciole
-    ];
+    xdg.portal = {
+      configPackages = [packages.pollen-session];
+      extraPortals = [
+        packages.pollen-desktop
+        packages.luciole
+        pkgs.xdg-desktop-portal-gtk
+      ];
+    };
 
     services.gvfs.enable = true; # Network folders and phones in Luciole
     services.udisks2.enable = true; # USB drives in Luciole
