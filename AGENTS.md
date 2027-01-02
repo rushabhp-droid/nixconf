@@ -6,7 +6,7 @@
 - Multiple files defining the same `flake.nixosModules.<name>` or `flake.homeModules.<name>` are merged by flake-parts. Grep for the attribute name, not just the filename (e.g. `core` across `modules/nixos/core/*.nix`, `israelConfig` in `configuration.nix` + `hardware.nix`, `hyprland`).
 - Only host is `israel`: `modules/hosts/israel/default.nix` builds it from `self.nixosModules.israelConfig`; `configuration.nix` lists the imports, `disko.nix` owns the `/dev/nvme0n1` Btrfs subvolumes (`@`, `@home`, `@nix`, `@log`).
 - Home-manager is wired through a NixOS module (`modules/flake-parts/home-manager.nix`: `useGlobalPkgs`, `useUserPackages`, `backupFileExtension = "bak"`). `modules/nixos/users/rushabhp.nix` sets `home-manager.users.rushabhp = self.homeModules.users-rushabhp`, which imports the `flake.homeModules.*`; there are no `homeConfigurations` outputs.
-- `packages/` holds local `pkgs.callPackage` derivations, not flake `packages.*` outputs: `hyprland-arr` (passed `hyprland` from `inputs.hyprland`), `obsidian-git`, `obsidian-templater` (fetched GitHub release assets).
+- `packages/` holds local `pkgs.callPackage` derivations, not flake `packages.*` outputs: `hyprland-arr` (passed `hyprland` from `inputs.hyprland`), `packages/obsidian/plugins/{git,style-manager,templater}`, and `packages/obsidian/themes/flexoki` (fetched GitHub release assets).
 - Only `x86_64-linux` is supported (`modules/flake-parts/systems.nix`).
 
 ## Commands
@@ -20,7 +20,7 @@
 
 ## Gotchas
 
-- No user/root password or SSH key is configured (`sops-nix` was removed); `users.mutableUsers` defaults to true, so `passwd` changes persist across rebuilds.
+- Secrets are managed with `sops-nix` (`modules/nixos/core/sops.nix`, `.sops.yaml`, `secrets/secrets.yaml`), using the age key at `/var/lib/sops-nix/key.txt` (`sshKeyPaths = []`). It sets `users.mutableUsers = false` and supplies `hashedPasswordFile` for `root` (`root-password`) and `rushabhp` (`rushabhp-password`), plus `github-access` rendered to `/etc/nix/access-tokens.conf` and loaded via `!include` in `modules/nixos/core/nix.nix`. `modules/flake-parts/treefmt.nix` excludes `secrets/**`.
 - Hyprland is split: the NixOS module (`modules/desktop/hyprland/default.nix`) supplies the package from `inputs.hyprland` with `withUWSM = true`, while the home module sets `package = null; portalPackage = null; systemd.enable = false`. Put Hyprland settings in `modules/desktop/hyprland/config/_*.nix`, explicitly imported by `config/default.nix`.
 - CI is GitHub Actions only (`.github/workflows/cachix.yml`).
 - `zen-browser` intentionally follows root `nixpkgs` for Firefox compatibility (see comment in `flake.nix`).

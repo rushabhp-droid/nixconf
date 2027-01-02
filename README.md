@@ -22,7 +22,7 @@ sudo nix --experimental-features "nix-command flakes" run github:nix-community/d
 sudo nixos-install --flake github:rushabhp-droid/nixconf#israel --accept-flake-config
 ```
 
-> NOTE: No user or root password (or SSH key) is configured in this flake. Set credentials before logging in (e.g. `sudo passwd rushabhp`, `sudo passwd root`).
+> NOTE: User/root passwords and the GitHub Nix access token are managed by `sops-nix` (`secrets/secrets.yaml`). Provision the age private key at `/var/lib/sops-nix/key.txt` on the target host before switching so secrets can be decrypted.
 
 ## Flake Modules Used
 
@@ -31,6 +31,8 @@ sudo nixos-install --flake github:rushabhp-droid/nixconf#israel --accept-flake-c
 - [disko](https://github.com/nix-community/disko) declarative disk configuration
 - [treefmt-nix](https://github.com/numtide/treefmt-nix) handles the formatting (run: `nix fmt`)
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
+- [sops-nix](https://github.com/Mic92/sops-nix) declarative secrets management (age)
+- [spicetify-nix](https://github.com/Gerg-L/spicetify-nix) themed Spotify client
 - [librepods-next](https://github.com/rushabhp-droid/librepods-next) AirPods manager for Linux (native PipeWire, TOML config)
 
 ## Project Tree
@@ -41,6 +43,7 @@ nixconf
 │   └── workflows
 │       └── cachix.yml
 ├── .gitignore
+├── .sops.yaml
 ├── AGENTS.md
 ├── flake.lock
 ├── flake.nix
@@ -86,6 +89,7 @@ nixconf
 │   │       │   │   └── _templater.nix
 │   │       │   └── scripts
 │   │       │       └── table_of_contents.js
+│   │       ├── spotify.nix
 │   │       ├── zen.nix
 │   │       └── zsh.nix
 │   ├── hosts
@@ -101,6 +105,7 @@ nixconf
 │       │   ├── kernel.nix
 │       │   ├── networking.nix
 │       │   ├── nix.nix
+│       │   ├── sops.nix
 │       │   └── sound.nix
 │       ├── flatpak.nix
 │       ├── gaming.nix
@@ -120,21 +125,49 @@ nixconf
 │   │   ├── default.nix
 │   │   └── scripts
 │   │       └── arr.sh
-│   ├── obsidian-flexoki
-│   │   └── default.nix
-│   ├── obsidian-git
-│   │   └── default.nix
-│   ├── obsidian-style-manager
-│   │   └── default.nix
-│   └── obsidian-templater
-│       └── default.nix
+│   └── obsidian
+│       ├── plugins
+│       │   ├── git
+│       │   │   └── default.nix
+│       │   ├── style-manager
+│       │   │   └── default.nix
+│       │   └── templater
+│       │       └── default.nix
+│       └── themes
+│           └── flexoki
+│               └── default.nix
 ├── README.md
+├── secrets
+│   └── secrets.yaml
 └── wallpapers
+    ├── couch-winter-sky.jpg
     ├── glitch-cat-art.png
-    └── office-computer.png
+    ├── nixos
+    │   ├── wallhaven-2y2wg6.png
+    │   ├── wallhaven-gw2mel.png
+    │   ├── wallhaven-m3j7q9.png
+    │   ├── wallhaven-o5ky29.png
+    │   ├── wallhaven-p9pd23.png
+    │   └── wallhaven-yqkrrx.png
+    ├── office-computer.png
+    ├── studio-lights.jpg
+    ├── wallhaven-1qw1zg.jpg
+    ├── wallhaven-1qwxqv.jpg
+    ├── wallhaven-21wzqx.jpg
+    ├── wallhaven-3qy3vv.jpg
+    ├── wallhaven-5yjzv9.jpg
+    ├── wallhaven-8g6eyk.jpg
+    ├── wallhaven-9o7zlk.jpg
+    ├── wallhaven-d8m37m.jpg
+    ├── wallhaven-e8p96k.png
+    ├── wallhaven-lyrx7y.png
+    ├── wallhaven-xe3zkv.jpg
+    ├── wallhaven-zp3oyj.png
+    ├── wallhaven-zp3z2g.jpg
+    └── wallhaven-zp3zeo.jpg
 ```
 
 ## TODO
 
-- [ ] Secrets Management (sops-nix or agenix)
+- [x] Secrets Management (sops-nix)
 - [ ] Add Multiple hosts with respective configurations
