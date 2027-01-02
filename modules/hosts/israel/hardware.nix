@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.israelConfig = {
+  flake.modules.nixos.host-israel = {
     config,
     lib,
     modulesPath,

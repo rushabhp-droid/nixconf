@@ -65,6 +65,10 @@
       url = "github:noctalia-dev/pollen/cachix";
     };
 
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+    };
+
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs = {
@@ -76,12 +80,10 @@
 
     armamouse = {
       url = "github:rushabhp-droid/ArmaMouse";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     librepods-next = {
       url = "github:rushabhp-droid/librepods-next";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     llm-agents = {

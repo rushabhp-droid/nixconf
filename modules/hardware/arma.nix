@@ -1,0 +1,38 @@
+{inputs, ...}: {
+  flake.modules.nixos.host-israel = _: {
+    imports = [inputs.armamouse.nixosModules.default];
+    programs.armamouse = {
+      enable = true;
+      service.enable = true;
+      settings = {
+        app = {
+          active_profile = "gaming";
+          sync_mode = "apply";
+        };
+
+        gaming_preset = {
+          rate_hz = 4000;
+          dpi = [
+            800
+            1600
+            3200
+            6400
+            16000
+            26000
+          ];
+          active_stage = 2;
+          lift_off = "0.7mm";
+          debounce = 0;
+          motion_sync = false;
+          angle_snapping = false;
+          ripple_control = false;
+        };
+
+        service = {
+          poll_interval_secs = 5;
+          sync_on_config_change = true;
+        };
+      };
+    };
+  };
+}

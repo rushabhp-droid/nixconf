@@ -3,7 +3,7 @@ _: let
   cursorSize = 24;
   iconTheme = "Papirus-Dark";
 in {
-  flake.homeModules.theme = {pkgs, ...}: {
+  flake.modules.homeManager.desktop = {pkgs, ...}: {
     home.pointerCursor = {
       enable = true;
       package = pkgs.bibata-cursors;

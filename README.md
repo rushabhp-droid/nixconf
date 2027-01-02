@@ -13,16 +13,25 @@ Another NixOS Configuration based on the [dendritic pattern](https://github.com/
 ## Install
 
 ```sh
-# Disk Partitioning
+# 1. Disk Partitioning & Mounting
 sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
   --mode destroy,format,mount \
   --flake github:rushabhp-droid/nixconf#israel
 
-# Install NixOS
-sudo nixos-install --flake github:rushabhp-droid/nixconf#israel --accept-flake-config
+# 2. Provision the sops-nix age private key into the target root
+sudo mkdir -p /mnt/var/lib/sops-nix
+sudo chmod 700 /mnt/var/lib/sops-nix
+sudo cp /path/to/key.txt /mnt/var/lib/sops-nix/key.txt
+sudo chown root:root /mnt/var/lib/sops-nix/key.txt
+sudo chmod 400 /mnt/var/lib/sops-nix/key.txt
+
+# 3. Install NixOS
+sudo nixos-install --flake github:rushabhp-droid/nixconf#israel \
+  --accept-flake-config \
+  --no-root-password
 ```
 
-> NOTE: User/root passwords and the GitHub Nix access token are managed by `sops-nix` (`secrets/secrets.yaml`). Provision the age private key at `/var/lib/sops-nix/key.txt` on the target host before switching so secrets can be decrypted.
+> NOTE: `users.mutableUsers = false` and `neededForUsers = true` require the age private key to exist at `/var/lib/sops-nix/key.txt` on the target system (i.e. `/mnt/var/lib/sops-nix/key.txt` before installing/rebooting) so `sops-nix` can decrypt the `root` and `rushabhp` passwords. Without it, neither account will have a usable password on first boot.
 
 ## Flake Modules Used
 
@@ -32,7 +41,8 @@ sudo nixos-install --flake github:rushabhp-droid/nixconf#israel --accept-flake-c
 - [treefmt-nix](https://github.com/numtide/treefmt-nix) handles the formatting (run: `nix fmt`)
 - [home-manager](https://nix-community.github.io/home-manager/) declarative home
 - [sops-nix](https://github.com/Mic92/sops-nix) declarative secrets management (age)
-- [pollen](https://github.com/noctalia-dev/pollen) Wayland desktop environment (Umbriel compositor, Pollen Desktop shell, `pollen-settings`, Luciole file manager, `pollen-calc`, `pinentry-pollen`, and `pollen-greeter`/`pollen-login` display manager)
+- [pollen](https://github.com/noctalia-dev/pollen) Luciole file manager (paired with nixpkgs Niri, `xwayland-satellite`, `greetd` + `tuigreet`, `pinentry-gnome3`, and `qt6ct`)
+- [noctalia](https://github.com/noctalia-dev/noctalia) Noctalia v5 desktop shell (built-in polkit agent, launcher calculator, screenshots, lockscreen, idle management, and theming)
 - [spicetify-nix](https://github.com/Gerg-L/spicetify-nix) themed Spotify client
 - [librepods-next](https://github.com/rushabhp-droid/librepods-next) AirPods manager for Linux (native PipeWire, TOML config)
 
@@ -49,68 +59,66 @@ nixconf
 ├── flake.lock
 ├── flake.nix
 ├── modules
+│   ├── base
+│   │   ├── boot.nix
+│   │   ├── core.nix
+│   │   ├── kernel.nix
+│   │   ├── networking.nix
+│   │   ├── nix.nix
+│   │   ├── sops.nix
+│   │   ├── sound.nix
+│   │   └── zram.nix
 │   ├── desktop
-│   │   ├── pollen
-│   │   │   ├── default.nix
-│   │   │   └── home.nix
+│   │   ├── niri.nix
+│   │   ├── noctalia.nix
 │   │   └── theme.nix
 │   ├── flake-parts
 │   │   ├── disko.nix
 │   │   ├── git-hooks.nix
 │   │   ├── home-manager.nix
+│   │   ├── modules.nix
 │   │   ├── systems.nix
 │   │   └── treefmt.nix
-│   ├── home
-│   │   └── programs
-│   │       ├── direnv.nix
-│   │       ├── git.nix
-│   │       ├── helix.nix
-│   │       ├── kitty.nix
-│   │       ├── llms.nix
-│   │       ├── obsidian
-│   │       │   ├── _appearance.nix
-│   │       │   ├── _core-plugins.nix
-│   │       │   ├── _scripts.nix
-│   │       │   ├── _themes.nix
-│   │       │   ├── _vaults.nix
-│   │       │   ├── default.nix
-│   │       │   ├── plugins
-│   │       │   │   ├── _git.nix
-│   │       │   │   ├── _style-manager.nix
-│   │       │   │   └── _templater.nix
-│   │       │   └── scripts
-│   │       │       └── table_of_contents.js
-│   │       ├── spotify.nix
-│   │       ├── zen.nix
-│   │       └── zsh.nix
+│   ├── flatpak.nix
+│   ├── gaming.nix
+│   ├── hardware
+│   │   ├── arma.nix
+│   │   ├── bluetooth.nix
+│   │   ├── intel.nix
+│   │   ├── librepods.nix
+│   │   ├── nvidia.nix
+│   │   └── power.nix
 │   ├── hosts
 │   │   └── israel
-│   │       ├── configuration.nix
 │   │       ├── default.nix
 │   │       ├── disko.nix
-│   │       └── hardware.nix
-│   └── nixos
-│       ├── core
-│       │   ├── boot.nix
-│       │   ├── default.nix
-│       │   ├── kernel.nix
-│       │   ├── networking.nix
-│       │   ├── nix.nix
-│       │   ├── sops.nix
-│       │   └── sound.nix
-│       ├── flatpak.nix
-│       ├── gaming.nix
-│       ├── hardware
-│       │   ├── arma.nix
-│       │   ├── bluetooth.nix
-│       │   ├── intel.nix
-│       │   ├── librepods.nix
-│       │   ├── nvidia
-│       │   │   └── default.nix
-│       │   └── power.nix
-│       ├── users
-│       │   └── rushabhp.nix
-│       └── zram.nix
+│   │       ├── flatpak.nix
+│   │       ├── hardware.nix
+│   │       └── niri.nix
+│   ├── programs
+│   │   ├── direnv.nix
+│   │   ├── git.nix
+│   │   ├── helix.nix
+│   │   ├── kitty.nix
+│   │   ├── llms.nix
+│   │   ├── obsidian
+│   │   │   ├── appearance.nix
+│   │   │   ├── core-plugins.nix
+│   │   │   ├── default.nix
+│   │   │   ├── plugins
+│   │   │   │   ├── git.nix
+│   │   │   │   ├── style-manager.nix
+│   │   │   │   └── templater.nix
+│   │   │   ├── scripts
+│   │   │   │   └── table_of_contents.js
+│   │   │   ├── scripts.nix
+│   │   │   ├── themes.nix
+│   │   │   └── vaults.nix
+│   │   ├── spotify.nix
+│   │   ├── zen.nix
+│   │   └── zsh.nix
+│   └── users
+│       └── rushabhp.nix
 ├── packages
 │   └── obsidian
 │       ├── plugins
